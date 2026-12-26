@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bittensor-sieve"
+version = "1.0.0"
+description = "Incentive-integrity audit & adversarial stress-test harness for Bittensor subnets (Yuma Consensus replay, clone-cluster audit, seeded stress tests)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Jinwoo Ok"}]
+keywords = ["bittensor", "yuma-consensus", "validator", "subnet", "audit", "stress-test"]
+dependencies = []
+
+[project.optional-dependencies]
+live = ["bittensor>=11"]
+
+[project.scripts]
+sieve = "sieve.cli:main"
+
+[tool.setuptools]
+packages = ["sieve"]

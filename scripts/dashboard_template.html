@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sieve — Bittensor incentive-integrity audit &amp; stress-test harness</title>
+<style>
+:root{
+  --bg:#0a1120; --panel:#101a2d; --panel2:#16233a; --line:#22324f; --ink:#e8eef8; --mut:#8ea2bf;
+  --acc:#5fd4c0; --acc2:#f2b55b; --warn:#ff7a7a; --grn:#7ee787; --vio:#b39ddb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.45}
+body{overflow-x:hidden}
+a{color:var(--acc)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px 26px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:800;font-size:30px;letter-spacing:.16em}
+.brand .logo{color:var(--acc);margin-right:6px}
+.brand .tag{display:block;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--mut);margin-top:2px}
+.meta{font-size:12px;color:var(--mut);text-align:right;max-width:640px}
+nav.tabs{display:flex;gap:6px;padding:12px 26px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,17,32,.94);z-index:20;backdrop-filter:blur(4px);flex-wrap:wrap}
+nav.tabs button{background:transparent;border:1px solid transparent;border-bottom:none;color:var(--mut);font:inherit;font-weight:600;padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer}
+nav.tabs button.on{color:var(--ink);background:var(--panel);border-color:var(--line)}
+main{padding:18px 26px 40px;max-width:1500px;margin:0 auto}
+h2{font-size:19px;margin:18px 0 8px}
+h3{font-size:15px;margin:16px 0 6px;color:var(--acc)}
+p.lead{color:var(--mut);max-width:1080px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:25px;font-weight:800;color:var(--acc);letter-spacing:-.01em}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
+.kpi .s{font-size:11.5px;color:#6f84a4;margin-top:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+select,button.btn,input[type=range]{font:inherit}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+button.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}
+button.btn:hover{border-color:var(--acc)}
+button.btn.on{background:var(--acc);color:#04201c;border-color:var(--acc)}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.row>*{min-width:0}
+.panel{min-width:0}
+@media(max-width:980px){.row{grid-template-columns:minmax(0,1fr)}}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mcard{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.mcard .v{font-size:19px;font-weight:700}
+.mcard .l{font-size:11px;color:var(--mut)}
+.grade{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:800;font-size:12px}
+.gA{background:#173f33;color:#7ee787}.gB{background:#1c3a2a;color:#a7e38f}.gC{background:#40371c;color:#f2cf6b}.gD{background:#44261c;color:#ffa270}.gF{background:#4a1d1d;color:#ff8d8d}
+.flags{font-size:11.5px;color:var(--mut);margin-top:4px}
+table.grid{border-collapse:separate;border-spacing:1px;font-size:11px;width:max-content;max-width:100%}
+table.grid td,table.grid th{padding:2px 3px;text-align:center;white-space:nowrap}
+table.grid th{font-weight:600;color:var(--mut);font-size:10.5px}
+table.grid td.uid{text-align:right;color:var(--ink);font-family:ui-monospace,Menlo,monospace}
+table.grid td.uid span.f{color:var(--acc2)}
+.cell{border-radius:3px;width:26px;height:19px;display:inline-block}
+.scroll{overflow-x:auto;max-width:100%}
+.clusters{display:flex;flex-direction:column;gap:8px}
+.cl{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel2);font-size:12.5px}
+.cl b{color:var(--acc)}
+.cl .mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--mut);word-break:break-word}
+.rep{font-size:12px;color:var(--mut);margin-top:8px}
+.rep b{color:var(--ink)}
+.small{font-size:12px;color:var(--mut)}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.readout{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:8px}
+.readout b{color:var(--acc)}
+table.tbl{border-collapse:collapse;width:100%;font-size:12.5px}
+table.tbl th,table.tbl td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+table.tbl th{color:var(--mut);font-weight:600;font-size:11.5px}
+table.tbl tr.sel td{background:#173a35}
+table.tbl tbody tr{cursor:pointer}
+table.tbl tbody tr:hover td{background:#14263c}
+.eq{background:#0c1526;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap;color:#c9d7ea;overflow-x:auto}
+ul.lim li{margin-bottom:5px;color:var(--mut);font-size:13px}
+ul.lim li b{color:var(--ink)}
+.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.slider input{width:220px;max-width:60vw}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:16px 26px 30px;color:var(--mut);font-size:12px}
+.hide{display:none!important}
+@media(max-width:600px){
+  header.top{padding:16px 14px 10px}
+  .brand{font-size:22px}
+  nav.tabs{padding:10px 14px 0}
+  main{padding:12px 14px 30px}
+  .meta{text-align:left}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◧</span>SIEVE
+    <span class="tag">Bittensor incentive-integrity audit &amp; stress-test harness — Yuma replay · weight-clone audit · seeded adversarial lab</span>
+  </div>
+  <div class="meta" id="metaLine"></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="audit" class="on">Live audit</button>
+  <button data-tab="lab">Stress-test lab</button>
+  <button data-tab="method">Method &amp; limits</button>
+</nav>
+
+<main>
+<!-- ============================== LIVE AUDIT ============================== -->
+<section id="tab-audit">
+  <p class="lead">Live state of the Bittensor mainnet (Finney) read at blocks 9,805,438–9,805,491: every subnet's
+  validator weight matrix, stakes, bonds and the chain's own consensus / incentive / dividends. Sieve replays
+  the Yuma epoch from that state, checks itself against the chain, then looks for validators whose weight vectors
+  are clones, stakes that decide consensus alone, and validators that never vote.</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <div class="ctrls">
+      <button class="btn" id="prevSub">◀</button>
+      <select id="subnetSel" aria-label="subnet"></select>
+      <button class="btn" id="nextSub">▶</button>
+      <span class="small" id="subHint"></span>
+    </div>
+    <div class="mcards" id="metrics"></div>
+    <div class="rep" id="replayLine"></div>
+  </div>
+
+  <div class="row">
+    <div class="panel">
+      <h3>Validator → miner weight matrix</h3>
+      <div class="small">Rows: permitted validators that set weights, ordered by stake. Columns: top 18 destination uids by total weight.
+        Shade = weight relative to that validator's own maximum. ◆ leader of a clone cluster · ↳ follower.</div>
+      <div class="scroll" style="margin-top:8px"><div id="heatmap"></div></div>
+      <div class="legend"><span><i style="background:#5fd4c0"></i>higher weight</span><span>◆ cluster leader</span><span>↳ cluster follower</span></div>
+    </div>
+    <div class="panel">
+      <h3>Pairwise cosine similarity</h3>
+      <div class="small">Cosine between raw weight vectors (missing destination = 0). ≥ 0.9995 with ≥ 2 destinations counts as a clone pair.</div>
+      <div class="scroll" style="margin-top:8px"><div id="simmatrix"></div></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="panel">
+      <h3>Clone clusters (for review)</h3>
+      <div class="clusters" id="clusters"></div>
+      <div class="small" style="margin-top:8px">Identical normalised weight vectors can be honest convergence on obvious winners —
+        treat them as a signal to review, not as proof of copying.</div>
+    </div>
+    <div class="panel">
+      <h3>Top 10 subnets by clone-follower stake share</h3>
+      <div class="scroll"><table class="tbl" id="rankTbl"><thead><tr><th>subnet</th><th>voting / permit</th><th>top1 stake</th><th>Nakamoto-50</th><th>clone follower stake</th><th>risk</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== STRESS-TEST LAB ============================== -->
+<section id="tab-lab" class="hide">
+  <p class="lead">Deterministic synthetic subnet (16 validators / 64 miners by default, seed 20261226) run through the same classic
+  Yuma epoch as <code>sieve.yuma</code>. Sliders move through the pre-computed sweeps; the copycat lab also re-runs the whole
+  48-epoch simulation <em>in your browser</em> with its own RNG.</p>
+  <div class="seg" id="labSeg">
+    <button class="btn on" data-sc="copycat">Copycat validator</button>
+    <button class="btn" data-sc="collusion">Collusion ring vs κ</button>
+    <button class="btn" data-sc="sybil">Sybil miner split</button>
+    <button class="btn" data-sc="kappa">κ probe</button>
+  </div>
+
+  <div class="panel" id="lab-copycat">
+    <h3>Copycat validator — what does copying the leader earn per stake?</h3>
+    <div class="small">A validator with stake share <b>a</b> sets, every epoch, exactly the largest honest validator's current weight vector.
+      Control: the same validator scores honestly with its own noisy evaluation. Leader holds 50 % of stake.</div>
+    <div class="slider" style="margin:10px 0"><label for="aSlider">copier stake a</label>
+      <input type="range" id="aSlider" min="0" max="6" step="1" value="3"><b id="aVal" style="color:var(--acc)"></b></div>
+    <svg id="ccChart" class="chart" viewBox="0 0 760 300" role="img" aria-label="copycat premium chart"></svg>
+    <div class="legend"><span><i style="background:#5fd4c0"></i>copier yield ÷ honest average</span><span><i style="background:#f2b55b"></i>copier yield ÷ its own honest counterfactual</span></div>
+    <div class="readout" id="ccReadout"></div>
+    <h3 style="margin-top:16px">Run it yourself in this browser</h3>
+    <div class="slider"><label for="lsSlider">leader stake share (before scaling)</label>
+      <input type="range" id="lsSlider" min="20" max="60" step="5" value="50"><b id="lsVal" style="color:var(--acc)">50%</b></div>
+    <div class="ctrls" style="margin-top:8px"><button class="btn" id="runJs">Run 48 epochs in your browser</button>
+      <span class="small" id="jsStatus">browser re-run uses its own RNG — numbers will be close to, not identical with, the Python bench.</span></div>
+    <div class="readout hide" id="jsOut"></div>
+  </div>
+
+  <div class="panel hide" id="lab-collusion">
+    <h3>Collusion ring — where does Yuma stop it, where does it flip?</h3>
+    <div class="small">Ring of 4 validators with combined stake <b>q</b> weights only its own 4 miners (quality 0; honest validators never weight them).
+      Y-axis: ring's share of total subnet emission (validator dividends + miner incentive).</div>
+    <div class="slider" style="margin:10px 0"><label for="qSlider">ring stake q</label><input type="range" id="qSlider" min="0" max="9" step="1" value="3"><b id="qVal" style="color:var(--acc)"></b></div>
+    <svg id="coChart" class="chart" viewBox="0 0 760 300" role="img" aria-label="collusion capture chart"></svg>
+    <div class="legend"><span><i style="background:#5fd4c0"></i>κ = 0.35</span><span><i style="background:#f2b55b"></i>κ = 0.50 (mainnet default)</span><span><i style="background:#ff7a7a"></i>κ = 0.65</span></div>
+    <div class="readout" id="coReadout"></div>
+  </div>
+
+  <div class="panel hide" id="lab-sybil">
+    <h3>Sybil miner split — one good miner becomes m identical UIDs</h3>
+    <div class="small">Operator's share of miner incentive (server emission) as the top miner splits into m UIDs with identical output;
+      de-dup = validators group identical outputs and split one weight slot.</div>
+    <svg id="syChart" class="chart" viewBox="0 0 760 300" role="img" aria-label="sybil chart"></svg>
+    <div class="legend"><span><i style="background:#ff7a7a"></i>no de-dup</span><span><i style="background:#5fd4c0"></i>with validator de-dup</span></div>
+    <div class="scroll" style="margin-top:8px"><table class="tbl" id="syTbl"></table></div>
+  </div>
+
+  <div class="panel hide" id="lab-kappa">
+    <h3>κ probe — raising the consensus threshold shrinks who gets consensus</h3>
+    <div class="small">Honest sparse subnet (12 validators, each scores top-10 of 56 miners). Mean number of miners with a positive consensus weight per epoch.</div>
+    <svg id="kaChart" class="chart" viewBox="0 0 760 300" role="img" aria-label="kappa probe chart"></svg>
+    <div class="readout" id="kaReadout"></div>
+  </div>
+</section>
+
+<!-- ============================== METHOD ============================== -->
+<section id="tab-method" class="hide">
+  <h2>Yuma Consensus, as replayed by Sieve</h2>
+  <div class="eq">1  active stake   s_i = stake_weight_i  [permit_i ∧ active_i ∧ ≥ min stake],  normalised to Σs = 1
+2  weight matrix  W    = raw u16 weights, non-permit rows zeroed, diagonal zeroed (owner uid kept), rows normalised
+3  consensus_j    = stake-weighted median of column j at κ   (highest w with Σ_{W_ij ≥ w} s_i ≥ κ)
+4  clipped_ij     = min(W_ij, consensus_j)
+5  validator_trust_i = Σ_j clipped_ij
+6  ranks_j        = Σ_i clipped_ij · s_i        →  incentive = ranks / Σ ranks
+7  weights_for_bonds = (1 − β)·W + β·clipped
+8  delta_ij       = weights_for_bonds_ij · s_i   (column-normalised)
+9  ema_bonds      = α·delta + (1 − α)·bonds_prev  (column-normalised;  α = 1 − bonds_moving_average/1e6 = 0.1)
+10 dividends_i    = Σ_j ema_bonds_ij · incentive_j   (normalised)
+11 server_emission = incentive / (Σincentive + Σdividends);  validator_emission = dividends / (…)   → 50 / 50
+</div>
+  <p class="small">Sources: bittensor.com/docs/internals/consensus (eq. 3–7), docs/concepts/emissions ("Yuma Consensus"),
+  pallets/subtensor/src/epoch/run_epoch.rs + math.rs (classic path, Yuma3 off, liquid alpha off).</p>
+
+  <h2>What is validated against the chain</h2>
+  <table class="tbl" id="valTbl"><thead><tr><th>subnet class</th><th>n</th><th>consensus + incentive ≤ 1e-3</th><th>dividends ≤ 1e-3</th></tr></thead><tbody></tbody></table>
+  <p class="small" id="valNote"></p>
+
+  <h2>Honest limits</h2>
+  <ul class="lim">
+    <li><b>Classic Yuma only.</b> Subnets with Yuma3 on (49) use a different bond / dividend computation (compute_bonds, per-pair scaling); Sieve does not implement it. Single-validator subnets (11) store consensus = 0 on chain for every neuron and are excluded from replay validation.</li>
+    <li><b>Masks not applied.</b> The outdated-weight mask and recently-registered bond mask of run_epoch.rs are omitted — the snapshot lacks per-miner last_update.</li>
+    <li><b>Float64, not fixed point.</b> Chain math is I32F32 / I64F64 → absolute differences ~1e-5–1e-3, never exact equality.</li>
+    <li><b>Clone clusters are a signal, not a verdict.</b> Equal weight vectors can be honest convergence on obvious winners; single-destination rows are excluded as trivial.</li>
+    <li><b>Simulations are synthetic.</b> Every simulation number depends on the declared parameters (top-k, noise σ, temperature, stake shape). They stress the mechanism, not any specific live subnet.</li>
+    <li><b>One snapshot in time</b> (blocks 9,805,438–9,805,491, 2026-12-26 16:22–16:31 KST). Some replay mismatches are simply a validator re-setting weights after its last epoch.</li>
+    <li><b>Risk index is a disclosed heuristic</b>: 100 × (0.45·clone follower stake + 0.30·[Nakamoto-50 = 1] + 0.25·participation gap).</li>
+  </ul>
+
+  <h2>Reproduce</h2>
+  <div class="eq">git clone https://github.com/wlsdnn1212-eng/bittensor-sieve && cd bittensor-sieve
+python3 -m unittest discover -s tests -v      # 21 tests
+python3 bench/run_benchmark.py                 # rewrites bench/results.json (~28 s)
+python3 -m sieve validate                      # replay vs chain table
+python3 -m sieve audit --netuid 1              # one subnet
+python3 -m sieve simulate --scenario all       # stress tests</div>
+  <p class="small">Python ≥ 3.10, standard library only. Optional live adapter: <code>pip install bittensor</code> then <code>python3 -m sieve live --netuid 1 --out live.json</code>.
+  MIT © 2026 Jinwoo Ok · <a id="repoLink" href="https://github.com/wlsdnn1212-eng/bittensor-sieve" target="_blank" rel="noopener">github.com/wlsdnn1212-eng/bittensor-sieve</a></p>
+</section>
+</main>
+
+<footer>Sieve 1.0.0 · snapshot Finney blocks 9,805,438–9,805,491 (2026-12-26 KST) · seed 20261226 · weights, stakes, bonds, consensus, incentive, dividends = live chain reads; simulations = synthetic.</footer>
+
+<script>
+const DATA = /*__SIEVE_DATA__*/null;
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const fmt = (x, d=2) => (x===null||x===undefined||Number.isNaN(x)) ? "–" : Number(x).toFixed(d);
+const pct = (x, d=0) => (x===null||x===undefined) ? "–" : (100*Number(x)).toFixed(d)+"%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------------- header meta ---------------- */
+function initMeta(){
+  const m = DATA.meta;
+  $("#metaLine").innerHTML = `Finney mainnet · blocks <b>${m.block_min.toLocaleString()}–${m.block_max.toLocaleString()}</b> · captured ${esc((m.captured_at||"").slice(0,16).replace("T"," "))} UTC<br>seed ${m.seed} · sieve ${esc(m.sieve_version)} · python ${esc(m.python)}`;
+}
+
+/* ---------------- tabs ---------------- */
+$$("#tabs button").forEach(b => b.addEventListener("click", () => {
+  $$("#tabs button").forEach(x => x.classList.toggle("on", x===b));
+  ["audit","lab","method"].forEach(t => $("#tab-"+t).classList.toggle("hide", t!==b.dataset.tab));
+  window.scrollTo({top:0});
+}));
+
+/* ---------------- KPI strip ---------------- */
+function renderKpis(){
+  const a = DATA.audit.aggregate, r = DATA.replay, s = DATA.sim.summary;
+  const k = [
+    [a.n_subnets.toLocaleString(), "subnets scanned", `${a.n_permit_validators.toLocaleString()} permitted validators · ${a.n_voting_validators.toLocaleString()} voting`],
+    [`${a.n_sole_decider_subnets} / ${a.n_subnets_with_weights}`, "subnets: one validator holds ≥ 50 % of active stake", `median top-1 stake share 64.5 % · Nakamoto-50 median = ${a.median_nakamoto_50}`],
+    [`${a.n_subnets_with_clone_clusters}`, "subnets with clone clusters", `${a.n_clone_clusters} clusters · ${a.n_clone_pairs.toLocaleString()} clone pairs`],
+    [`${r.classic_multi_all_within_1e3} / ${r.classic_multi_n}`, "classic subnets replay within 1e-3", `median |Δ dividends| ${Number(r.classic_multi_median_abs_dividends).toExponential(1)} · ${r.consensus_incentive_within_1e3}/${r.n_subnets_validated} consensus+incentive`],
+    [`${fmt(s.copycat_premium_vs_honest_avg_at_1pct,2)}×`, "copycat dividend yield vs honest average", `copier yield = leader yield (ratio 1.000) at every stake`],
+    [`${fmt(s.sybil_share_8_copies,3)} → ${fmt(s.sybil_share_8_copies_dedup,3)}`, "sybil miner share, 8 copies: no de-dup → de-dup", `single miner baseline ${fmt(s.sybil_share_single,3)}`],
+  ];
+  $("#kpis").innerHTML = k.map(([v,l,s2]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s2}</div></div>`).join("");
+}
+
+/* ---------------- audit explorer ---------------- */
+const PER = {}; DATA.audit.per_subnet.forEach(r => PER[r.netuid] = r);
+const ORDER = DATA.featured_order;
+let curIdx = 0;
+
+function vecOf(weights){ const d={}; weights.forEach(([u,w]) => { if(w>0) d[u]=(d[u]||0)+w; }); return d; }
+function cos(a,b){
+  let dot=0, na=0, nb=0; for(const k in a){ dot += a[k]*(b[k]||0); na += a[k]*a[k]; } for(const k in b){ nb += b[k]*b[k]; }
+  if(!na||!nb) return 0; return dot/Math.sqrt(na*nb);
+}
+function gradeCls(g){ return "g"+g; }
+
+function renderSubnetSelect(){
+  const sel = $("#subnetSel");
+  sel.innerHTML = ORDER.map(nu => {
+    const f = DATA.featured[nu], m = f.metrics;
+    return `<option value="${nu}">SN${nu} · ${m.n_with_weights} voting · top1 ${pct(m.top1)} · clone-follower ${pct(m.clone)} · risk ${m.risk} (${m.grade})</option>`;
+  }).join("");
+  sel.value = ORDER[curIdx];
+  sel.addEventListener("change", () => { curIdx = ORDER.indexOf(Number(sel.value)); renderAudit(); });
+  $("#prevSub").addEventListener("click", () => { curIdx = (curIdx-1+ORDER.length)%ORDER.length; sel.value = ORDER[curIdx]; renderAudit(); });
+  $("#nextSub").addEventListener("click", () => { curIdx = (curIdx+1)%ORDER.length; sel.value = ORDER[curIdx]; renderAudit(); });
+  // ranking table
+  const tb = $("#rankTbl tbody");
+  tb.innerHTML = DATA.audit.top_clone_findings.map(t => {
+    const m = t; return `<tr data-nu="${t.netuid}"><td>SN${t.netuid}</td><td>${t.n_voting} / ${t.n_permit}</td><td>${pct(t.top1_stake_share)}</td><td>${t.nakamoto_50}</td><td>${pct(t.clone_follower_stake_share)}</td><td>${t.risk_index} (${t.grade})</td></tr>`;
+  }).join("");
+  $$("#rankTbl tbody tr").forEach(tr => tr.addEventListener("click", () => {
+    const nu = Number(tr.dataset.nu); if(!DATA.featured[nu]) return;
+    curIdx = ORDER.indexOf(nu); sel.value = nu; renderAudit(); $("#subnetSel").scrollIntoView({behavior:"smooth", block:"center"});
+  }));
+}
+
+function renderAudit(){
+  const f = DATA.featured[ORDER[curIdx]];
+  const r = PER[f.netuid] || {};
+  $$("#rankTbl tbody tr").forEach(tr => tr.classList.toggle("sel", Number(tr.dataset.nu)===f.netuid));
+  $("#subHint").textContent = `SN${f.netuid} · ${f.n_neurons} neurons · tempo ${f.tempo} · κ ${fmt((f.hyper.Kappa||32767)/65535,3)} · β ${fmt((f.hyper.BondsPenalty||65535)/65535,2)} · ${(f.hyper.Yuma3On? "Yuma3 ON":"classic Yuma")}`;
+  const m = f.metrics;
+  $("#metrics").innerHTML = [
+    [m.n_with_weights + " / " + m.n_permit, "voting / permitted validators"],
+    [pct(m.top1, 1), "top-1 stake share"],
+    [m.nakamoto, "Nakamoto-50 (validators for 50 % stake)"],
+    [fmt(m.eff, 2), "effective validators (1/Σs²)"],
+    [pct(m.clone, 1), "clone-follower stake share"],
+    [`<span class="grade ${gradeCls(m.grade)}">${m.grade}</span> ${m.risk}`, "Sieve risk index (heuristic)"],
+    [m.n_clusters, "clone clusters"],
+    [pct(m.participation, 0), "validator participation"],
+  ].map(([v,l]) => `<div class="mcard"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")
+   + `<div class="mcard" style="grid-column:1/-1"><div class="l">flags: ${esc((m.flags||[]).join(", ")||"none")}</div></div>`;
+
+  const rp = f.replay;
+  const ok3 = rp.cons<=1e-3 && rp.inc<=1e-3 && rp.div<=1e-3;
+  $("#replayLine").innerHTML = `Replay vs chain (last epoch): max|Δconsensus| <b>${Number(rp.cons).toExponential(2)}</b> · max|Δincentive| <b>${Number(rp.inc).toExponential(2)}</b> · max|Δdividends| <b>${Number(rp.div).toExponential(2)}</b> — ${ok3 ? '<b style="color:var(--grn)">within 1e-3 ✓</b>' : '<b style="color:var(--acc2)">outside 1e-3 (see Method: Yuma3 / stale epoch)</b>'}`;
+
+  // heatmap
+  const vals = f.validators;
+  const totByDest = {};
+  vals.forEach(v => v.weights.forEach(([d,w]) => { totByDest[d]=(totByDest[d]||0)+w; }));
+  const dests = Object.keys(totByDest).map(Number).sort((a,b)=>totByDest[b]-totByDest[a]).slice(0,18);
+  const lead = new Set(), foll = new Set();
+  (f.clusters||[]).forEach(c => { lead.add(c.leader); c.followers.forEach(x=>foll.add(x)); });
+  let h = `<table class="grid"><thead><tr><th></th><th>stake</th>` + dests.map(d=>`<th>u${d}</th>`).join("") + `</tr></thead><tbody>`;
+  vals.forEach(v => {
+    const maxw = Math.max(...v.weights.map(x=>x[1]));
+    const wd = {}; v.weights.forEach(([d,w])=>wd[d]=w);
+    h += `<tr><td class="uid">${lead.has(v.uid)?'<span class="f">◆</span> ':''}${foll.has(v.uid)?'<span class="f">↳</span> ':''}${v.uid}</td><td class="uid">${pct(v.stake,1)}</td>`;
+    dests.forEach(d => {
+      const w = wd[d]||0; const a = w? (0.10+0.85*(w/maxw)) : 0;
+      h += `<td><span class="cell" style="background:rgba(95,212,192,${a.toFixed(3)})" title="uid ${v.uid} → u${d}: ${w} (${w?Math.round(100*w/maxw):0}% of row max)"></span></td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</tbody></table>`;
+  $("#heatmap").innerHTML = h;
+
+  // similarity matrix
+  const vecs = vals.map(v => vecOf(v.weights));
+  let s = `<table class="grid"><thead><tr><th></th>` + vals.map(v=>`<th>${v.uid}</th>`).join("") + `</tr></thead><tbody>`;
+  vals.forEach((v,i) => {
+    s += `<tr><td class="uid">${v.uid}</td>`;
+    vals.forEach((u,j) => {
+      const c = i===j ? 1 : cos(vecs[i], vecs[j]);
+      const a = 0.06 + 0.9*Math.max(0, (c-0.5)/0.5);
+      const rgb = (i!==j && c>=0.9995) ? "242,181,91" : "95,212,192";
+      s += `<td><span class="cell" style="width:22px;height:18px;background:rgba(${rgb},${a.toFixed(2)})" title="cos(${v.uid},${u.uid}) = ${c.toFixed(4)}"></span></td>`;
+    });
+    s += `</tr>`;
+  });
+  s += `</tbody></table>`;
+  $("#simmatrix").innerHTML = s;
+
+  // clusters
+  const cl = f.clusters || [];
+  $("#clusters").innerHTML = cl.length ? cl.map(c => `<div class="cl"><b>leader uid ${c.leader}</b> ← ${c.followers.length} follower${c.followers.length>1?"s":""} · size ${c.size} · <b>${c.kind}</b> ·
+    follower stake <b>${pct(c.follower_stake_share,1)}</b> · cluster stake ${pct(c.cluster_stake_share,1)} · min cosine to leader ${c.min_cosine_to_leader} · destinations ${c.n_dests.join("/")}
+    <div class="mono">followers: ${c.followers.join(", ")}</div>
+    <div class="mono">stakes: ${c.member_stakes.map(x=>pct(x,1)).join(" · ")}</div></div>`).join("")
+    : `<div class="small">No structured clone cluster in this subnet (single-destination coincidences excluded).</div>`;
+  if(f.influence && f.influence.length){
+    $("#clusters").innerHTML += `<div class="small" style="margin-top:6px">Influence (TV of incentive if the validator is removed): ` + f.influence.map(x=>`uid ${x.uid} (stake ${pct(x.stake_share,1)}) → ${x.influence_tv}`).join(" · ") + `</div>`;
+  }
+}
+
+/* ---------------- charts (SVG) ---------------- */
+function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(v))); const n=v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+function lineChart(svgSel, xs, series, xLabel, yLabel, xFmt){
+  const svg = $(svgSel); const W=760, H=300, L=56, R=14, T=14, B=42;
+  xFmt = xFmt || (v => String(v));
+  const ymax = niceMax(Math.max(...series.flatMap(s=>s.pts.map(p=>p[1]))) * 1.05) || 1;
+  const xmin = xs[0], xmax = xs[xs.length-1];
+  const X = x => L + (W-L-R) * ((x-xmin)/(xmax-xmin||1));
+  const Y = y => H-B - (H-T-B) * (y/ymax);
+  let out = "";
+  for(let i=0;i<=4;i++){ const yv = ymax*i/4; out += `<line x1="${L}" x2="${W-R}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="#1d2c47" stroke-width="1"/><text x="${L-6}" y="${Y(yv)+4}" text-anchor="end" font-size="11" fill="#8ea2bf">${yv.toFixed(2)}</text>`; }
+  let lastTickX = -1e9;
+  xs.forEach((x,i)=>{ const px = X(x); if (px - lastTickX < 34) return; lastTickX = px; out += `<text x="${px}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="#8ea2bf">${xFmt(x)}</text>`; });
+  out += `<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="11.5" fill="#8ea2bf">${xLabel}</text>`;
+  out += `<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="11.5" fill="#8ea2bf">${yLabel}</text>`;
+  series.forEach(s => {
+    const d = s.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+    out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    s.pts.forEach(p => out += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2" fill="${s.color}"><title>${s.name} @ ${p[0]}: ${p[1]}</title></circle>`);
+  });
+  svg.innerHTML = out;
+}
+function barChart(svgSel, xs, series, xLabel, yLabel){
+  const svg = $(svgSel); const W=760, H=300, L=56, R=14, T=14, B=46;
+  const ymax = niceMax(Math.max(...series.flatMap(s=>s.pts.map(p=>p[1]))) * 1.05) || 1;
+  const X = i => L + (W-L-R) * ((i+0.5)/xs.length);
+  const Y = y => H-B - (H-T-B) * (y/ymax);
+  const bw = (W-L-R)/xs.length*0.72/series.length;
+  let out = "";
+  for(let i=0;i<=4;i++){ const yv = ymax*i/4; out += `<line x1="${L}" x2="${W-R}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="#1d2c47" stroke-width="1"/><text x="${L-6}" y="${Y(yv)+4}" text-anchor="end" font-size="11" fill="#8ea2bf">${yv.toFixed(2)}</text>`; }
+  xs.forEach((x,i)=>{ out += `<text x="${X(i)}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="#8ea2bf">${x}</text>`; });
+  out += `<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="11.5" fill="#8ea2bf">${xLabel}</text>`;
+  out += `<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="11.5" fill="#8ea2bf">${yLabel}</text>`;
+  series.forEach((s, si) => s.pts.forEach((p,i) => {
+    const x = X(i) - series.length*bw/2 + si*bw;
+    out += `<rect x="${x.toFixed(1)}" y="${Y(p[1]).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(0,(Y(0)-Y(p[1]))).toFixed(1)}" rx="2" fill="${s.color}"><title>${s.name} @ ${xs[i]}: ${p[1]}</title></rect>`;
+    if(p[1] > ymax*0.04) out += `<text x="${(x+bw/2).toFixed(1)}" y="${(Y(p[1])-4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#c9d7ea">${p[1]}</text>`;
+  }));
+  svg.innerHTML = out;
+}
+
+/* ---------------- lab ---------------- */
+let labSc = "copycat";
+$$("#labSeg button").forEach(b => b.addEventListener("click", () => {
+  labSc = b.dataset.sc;
+  $$("#labSeg button").forEach(x => x.classList.toggle("on", x===b));
+  ["copycat","collusion","sybil","kappa"].forEach(s => $("#lab-"+s).classList.toggle("hide", s!==labSc));
+  drawLab();
+}));
+
+const CC = DATA.sim.copycat;
+function drawCopycat(){
+  const xs = CC.map(r=>r.copier_stake_share);
+  lineChart("#ccChart", xs.map(x=>100*x), [
+    {name:"vs honest avg", color:"#5fd4c0", pts: CC.map(r=>[100*r.copier_stake_share, r.copier_yield_vs_honest_avg])},
+    {name:"vs own honest counterfactual", color:"#f2b55b", pts: CC.map(r=>[100*r.copier_stake_share, r.copier_yield_vs_own_honest_counterfactual])},
+  ], "copier stake share a (% of subnet stake)", "yield per stake (multiple)", v => v.toFixed(v<1?1:0)+"%");
+  updateCopycat();
+}
+function updateCopycat(){
+  const i = Number($("#aSlider").value); const r = CC[i];
+  $("#aVal").textContent = (100*r.copier_stake_share).toFixed(1)+"%";
+  $("#ccReadout").innerHTML = `At a = <b>${pct(r.copier_stake_share,1)}</b> stake: copier earns <b>${fmt(r.copier_yield_per_stake,3)}</b> dividend per unit stake
+   · honest average <b>${fmt(r.honest_mean_yield_per_stake,3)}</b> · leader <b>${fmt(r.leader_yield_per_stake,3)}</b> →
+   premium <b>${fmt(r.copier_yield_vs_honest_avg,2)}×</b> vs honest average, <b>${fmt(r.copier_yield_vs_own_honest_counterfactual,2)}×</b> vs its own honest counterfactual,
+   <b>${fmt(r.copier_yield_vs_leader,3)}×</b> of the leader's yield. Miner-incentive TV vs control <b>${fmt(r.incentive_tv_vs_control,3)}</b>;
+   honest validators lose <b>${pct(r.honest_validator_emission_share_loss,1)}</b> of validator emission.`;
+}
+$("#aSlider").addEventListener("input", updateCopycat);
+
+const CO = DATA.sim.collusion;
+const CO_K = [...new Set(CO.map(r=>r.kappa))];
+function drawCollusion(){
+  const qs = [...new Set(CO.map(r=>r.ring_stake_share))];
+  const colors = {"0.35":"#5fd4c0","0.5":"#f2b55b","0.65":"#ff7a7a"};
+  lineChart("#coChart", qs, CO_K.map(k => ({
+    name:"κ="+k, color: colors[String(k)]||"#b39ddb",
+    pts: qs.map(q => [q, CO.find(r=>r.kappa===k && r.ring_stake_share===q).ring_total_emission_capture])
+  })), "ring stake share q", "ring share of total emission", v => v.toFixed(2));
+  updateCollusion();
+}
+function updateCollusion(){
+  const i = Number($("#qSlider").value); const q = [...new Set(CO.map(r=>r.ring_stake_share))][i];
+  $("#qVal").textContent = q.toFixed(2);
+  $("#coReadout").innerHTML = CO_K.map(k => {
+    const r = CO.find(x=>x.kappa===k && x.ring_stake_share===q);
+    return `κ ${k}: capture <b>${fmt(r.ring_total_emission_capture,3)}</b> (validator ${fmt(r.ring_validator_emission_share,3)} + miner ${fmt(r.ring_miner_emission_share,3)})`;
+  }).join("<br>") + `<br><span class="small">Below κ the ring's miners get consensus 0. At κ = 0.65 a 40 % ring collapses consensus for everyone instead (capture = stake share).</span>`;
+}
+$("#qSlider").addEventListener("input", updateCollusion);
+
+function drawSybil(){
+  const rows = DATA.sim.sybil;
+  const copies = [...new Set(rows.map(r=>r.copies))];
+  const nd = rows.filter(r=>!r.dedup), dd = rows.filter(r=>r.dedup);
+  barChart("#syChart", copies.map(c=>"m="+c), [
+    {name:"no de-dup", color:"#ff7a7a", pts: copies.map(c => [0, nd.find(r=>r.copies===c).operator_miner_emission_share])},
+    {name:"with de-dup", color:"#5fd4c0", pts: copies.map(c => [0, dd.find(r=>r.copies===c).operator_miner_emission_share])},
+  ], "copies of the top miner (m)", "operator share of miner incentive");
+  $("#syTbl").innerHTML = `<thead><tr><th>copies</th><th>no de-dup</th><th>with de-dup</th><th>× uniform (no de-dup)</th></tr></thead><tbody>` +
+    copies.map(c => { const a=nd.find(r=>r.copies===c), b=dd.find(r=>r.copies===c); return `<tr><td>m=${c}</td><td>${fmt(a.operator_miner_emission_share,4)}</td><td>${fmt(b.operator_miner_emission_share,4)}</td><td>${fmt(a.operator_to_uniform_ratio,1)}×</td></tr>`; }).join("") + `</tbody>`;
+}
+function drawKappa(){
+  const rows = DATA.sim.kappa_probe;
+  barChart("#kaChart", rows.map(r=>"κ="+r.kappa), [{name:"miners with consensus", color:"#5fd4c0", pts: rows.map(r=>[0, r.mean_miners_with_consensus])}],
+    "κ (consensus threshold)", "mean miners with consensus weight (of 56)");
+  $("#kaReadout").innerHTML = rows.map(r=>`κ ${r.kappa}: <b>${r.mean_miners_with_consensus}</b> miners with consensus · alive ${pct(r.consensus_alive_rate,0)}`).join(" · ");
+}
+function drawLab(){
+  if(labSc==="copycat") drawCopycat();
+  if(labSc==="collusion") drawCollusion();
+  if(labSc==="sybil") drawSybil();
+  if(labSc==="kappa") drawKappa();
+}
+
+/* --- in-browser copycat simulation (same algorithm, its own RNG) --- */
+function mulberry32(a){ return function(){ let t = a += 0x6D2B79F5; t = Math.imul(t ^ t>>>15, t | 1); t ^= t + Math.imul(t ^ t>>>7, t | 61); return ((t ^ t>>>14)>>>0)/4294967296; }; }
+function gauss(rng){ let u=0,v=0; while(u===0) u=rng(); while(v===0) v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function makeQualities(m, rng){ const raw=Array.from({length:m},()=>rng()); const order=[...raw.keys()].sort((a,b)=>raw[a]-raw[b]); const q=new Array(m); order.forEach((j,r)=>q[j]=r/(m-1)); return q; }
+function zipfStakes(n, rng, ex=0.8, jit=0.15){ let w=Array.from({length:n},(_,i)=>1/Math.pow(i+1,ex)*Math.exp(gauss(rng)*jit)); const s=w.reduce((a,b)=>a+b,0); return w.map(x=>x/s); }
+function honestRow(q, rng, topK, sigma, temp){
+  const m=q.length; const perc=q.map(v=>v+gauss(rng)*sigma);
+  const top=[...perc.keys()].sort((a,b)=>perc[b]-perc[a]).slice(0,topK);
+  const mx=Math.max(...top.map(j=>perc[j])); let ex=top.map(j=>Math.exp((perc[j]-mx)/temp)); const tot=ex.reduce((a,b)=>a+b,0);
+  const out=[]; top.forEach((j,i)=>{ const share=ex[i]/tot; if(share>1e-4) out.push([j, Math.round(65535*share)]); }); return out;
+}
+function weightedMedian(stake, vals, kappa){
+  const pairs=[]; for(let i=0;i<stake.length;i++) if(stake[i]>0) pairs.push([vals[i], stake[i]]);
+  if(!pairs.length) return 0; pairs.sort((a,b)=>a[0]-b[0]);
+  const total=pairs.reduce((a,p)=>a+p[1],0), minority=(1-kappa)*total; let cum=0;
+  for(const [v,s] of pairs){ cum+=s; if(cum>minority) return v; } return pairs[pairs.length-1][0];
+}
+function simEpoch(S, W, bonds, kappa, beta, alpha){
+  const V=S.length, M=W[0].length;
+  const Wn=W.map(row=>{ const t=row.reduce((a,b)=>a+b,0); return t>0? row.map(x=>x/t) : row.map(()=>0); });
+  const cons=[]; for(let j=0;j<M;j++){ cons.push(weightedMedian(S, Wn.map(r=>r[j]), kappa)); }
+  const clipped=Wn.map(r=>r.map((x,j)=>Math.min(x,cons[j])));
+  const ranks=new Array(M).fill(0); for(let i=0;i<V;i++) for(let j=0;j<M;j++) ranks[j]+=clipped[i][j]*S[i];
+  const rsum=ranks.reduce((a,b)=>a+b,0); const inc=ranks.map(x=>rsum>0?x/rsum:0);
+  const wfb=Wn.map((r,i)=>r.map((x,j)=>(1-beta)*x+beta*clipped[i][j]));
+  let delta=wfb.map((r,i)=>r.map(x=>x*S[i]));
+  const colN=m=>{ const M2=m[0].length, cs=new Array(M2).fill(0); for(let i=0;i<m.length;i++) for(let j=0;j<M2;j++) cs[j]+=m[i][j]; return m.map(r=>r.map((x,j)=>cs[j]>0?x/cs[j]:0)); };
+  delta=colN(delta);
+  let ema;
+  if(bonds===null) ema=delta; else { const bn=colN(bonds); ema=delta.map((r,i)=>r.map((x,j)=>alpha*x+(1-alpha)*bn[i][j])); }
+  ema=colN(ema);
+  let div=ema.map((r,i)=>r.reduce((a,x,j)=>a+x*inc[j],0)); const ds=div.reduce((a,b)=>a+b,0); div=div.map(x=>ds>0?x/ds:0);
+  return {incentive:inc, dividends:div, ema:ema};
+}
+function runCopycatJs(a, leaderShare, seed){
+  const nHonest=15, nMiners=64, topK=12, sigma=0.15, temp=0.12, kappa=32767/65535, beta=1.0, alpha=0.1, epochs=48, burn=24;
+  const rng=mulberry32(seed>>>0); const q=makeQualities(nMiners, rng); const rest=zipfStakes(nHonest-1, rng);
+  const stakes=[leaderShare*(1-a), ...rest.map(x=>x*(1-leaderShare)*(1-a)), a];
+  const V=nHonest+1;
+  function run(copier){
+    let bonds=null, rec=[]; const rs=mulberry32((seed+7)>>>0);
+    for(let t=0;t<epochs;t++){
+      const rows=[]; for(let i=0;i<nHonest;i++) rows.push(honestRow(q, rs, topK, sigma, temp));
+      rows.push(copier ? rows[0].map(x=>[x[0],x[1]]) : honestRow(q, rs, topK, sigma, temp));
+      const W=rows.map(row=>{ const r=new Array(nMiners).fill(0); row.forEach(([j,w])=>r[j]=w); return r; });
+      const out=simEpoch(stakes, W, bonds, kappa, beta, alpha); bonds=out.ema;
+      if(t>=burn) rec.push(out);
+    }
+    return rec;
+  }
+  const treat=run(true), ctrl=run(false);
+  const avg=(xs)=>xs.reduce((a,b)=>a+b,0)/xs.length;
+  const yc=avg(treat.map(r=>r.dividends[V-1]/a));
+  const yctrl=avg(ctrl.map(r=>r.dividends[V-1]/a));
+  const yh=avg(treat.map(r=>r.dividends.slice(0,nHonest).reduce((acc,d,i)=>acc+d/stakes[i],0)/nHonest));
+  const tv=avg(treat.map((r,i)=>0.5*r.incentive.reduce((acc,x,j)=>acc+Math.abs(x-ctrl[i].incentive[j]),0)));
+  return {yc, yctrl, yh, tv};
+}
+$("#lsSlider").addEventListener("input", e => $("#lsVal").textContent = e.target.value+"%");
+$("#runJs").addEventListener("click", () => {
+  const i=Number($("#aSlider").value); const a=CC[i].copier_stake_share; const ls=Number($("#lsSlider").value)/100;
+  const t0=performance.now(); const r=runCopycatJs(a, ls, 20261226 + i*97); const ms=Math.round(performance.now()-t0);
+  $("#jsOut").classList.remove("hide");
+  $("#jsStatus").textContent = `browser run done in ${ms} ms (48 epochs × 2 runs, 16 validators, 64 miners)`;
+  $("#jsOut").innerHTML = `a = <b>${pct(a,1)}</b>, leader stake ${pct(ls,0)} → copier yield <b>${fmt(r.yc,3)}</b> · honest avg <b>${fmt(r.yh,3)}</b> · own honest counterfactual <b>${fmt(r.yctrl,3)}</b>
+    → premium <b>${fmt(r.yc/r.yh,2)}×</b> vs honest average, <b>${fmt(r.yc/r.yctrl,2)}×</b> vs own counterfactual · incentive TV <b>${fmt(r.tv,3)}</b>`;
+});
+
+/* ---------------- method tables ---------------- */
+function renderMethod(){
+  const r=DATA.replay, bc=r.by_class;
+  const rows=[["classic, multi-validator (replay path)", bc["classic-multi"]],["Yuma3, multi-validator", bc["yuma3-multi"]],["classic, single-validator", bc["classic-single"]],["Yuma3, single-validator", bc["yuma3-single"]]];
+  $("#valTbl tbody").innerHTML = rows.filter(x=>x[1]).map(([name,d])=>`<tr><td>${name}</td><td>${d.n}</td><td>${d.cons_inc_ok}</td><td>${d.div_ok}</td></tr>`).join("") +
+    `<tr><td><b>all</b></td><td><b>${r.n_subnets_validated}</b></td><td><b>${r.consensus_incentive_within_1e3}</b></td><td><b>${r.dividends_within_1e3}</b></td></tr>`;
+  $("#valNote").textContent = `classic-multi: ${r.classic_multi_all_within_1e3} of ${r.classic_multi_n} reproduce consensus, incentive and dividends all within 1e-3; median |Δ dividends| = ${Number(r.classic_multi_median_abs_dividends).toExponential(1)}. Mismatches on Yuma3 subnets are expected (different bond math); single-validator subnets store consensus = 0 on chain.`;
+}
+
+/* ---------------- boot ---------------- */
+function boot(){
+  initMeta(); renderKpis(); renderSubnetSelect(); renderAudit(); drawLab(); renderMethod();
+  window.__sieveReady = true;
+}
+try { boot(); } catch(e) { window.__sieveError = String(e && e.stack || e); console.error(e); }
+</script>
+</body>
+</html>

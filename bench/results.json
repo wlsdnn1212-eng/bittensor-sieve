@@ -1,0 +1,4419 @@
+{
+ "meta": {
+  "sieve_version": "1.0.0",
+  "generated_utc": "2026-12-26T07:45:47Z",
+  "python": "3.12.16",
+  "seed": 20261226,
+  "snapshot": "data/snapshot_mainnet_9805438.json",
+  "snapshot_schema": "sieve.snapshot.v1",
+  "chain": "finney",
+  "block_min": 9805438,
+  "block_max": 9805491,
+  "captured_at": "2026-12-26T07:21:56.341620+00:00",
+  "n_subnets": 145,
+  "algorithm": "classic Yuma Consensus replay (docs/internals/consensus; run_epoch.rs classic path)",
+  "note": "Weights, stakes, permits, bonds, consensus, incentive and dividends are live chain reads; simulations are synthetic (declared parameters, seeded)."
+ },
+ "replay_validation": {
+  "n_subnets_validated": 144,
+  "consensus_incentive_within_1e3": 107,
+  "dividends_within_1e3": 80,
+  "by_class": {
+   "classic-multi": {
+    "n": 84,
+    "cons_inc_ok": 68,
+    "div_ok": 77
+   },
+   "yuma3-multi": {
+    "n": 49,
+    "cons_inc_ok": 39,
+    "div_ok": 3
+   },
+   "classic-single": {
+    "n": 6,
+    "cons_inc_ok": 0,
+    "div_ok": 0
+   },
+   "yuma3-single": {
+    "n": 5,
+    "cons_inc_ok": 0,
+    "div_ok": 0
+   }
+  },
+  "classic_multi_n": 84,
+  "classic_multi_all_within_1e3": 67,
+  "classic_multi_median_abs_dividends": 2.4e-05,
+  "classic_multi_max_abs_dividends": 0.531365,
+  "classic_multi_max_abs_consensus": 0.999741,
+  "classic_multi_max_abs_incentive": 1.0,
+  "max_abs_consensus_all": 1.0,
+  "max_abs_incentive_all": 1.0,
+  "max_abs_dividends_all": 0.998444,
+  "median_max_abs_dividends_all": 6e-05,
+  "worst_classic_multi": [
+   {
+    "netuid": 44,
+    "max_abs_consensus": 0.799985,
+    "max_abs_incentive": 1.0,
+    "max_abs_dividends": 0.280003
+   },
+   {
+    "netuid": 63,
+    "max_abs_consensus": 0.999741,
+    "max_abs_incentive": 0.99972,
+    "max_abs_dividends": 0.001457
+   },
+   {
+    "netuid": 93,
+    "max_abs_consensus": 0.979995,
+    "max_abs_incentive": 0.0,
+    "max_abs_dividends": 0.009369
+   },
+   {
+    "netuid": 107,
+    "max_abs_consensus": 0.780379,
+    "max_abs_incentive": 0.800015,
+    "max_abs_dividends": 0.002633
+   },
+   {
+    "netuid": 87,
+    "max_abs_consensus": 0.0,
+    "max_abs_incentive": 0.0,
+    "max_abs_dividends": 0.531365
+   }
+  ],
+  "seconds": 7.26,
+  "note": "classic-multi = subnets with Yuma3On=0 and MaxAllowedValidators>1: the exact code path this replay implements."
+ },
+ "audit": {
+  "aggregate": {
+   "n_subnets": 145,
+   "n_subnets_with_weights": 143,
+   "n_permit_validators": 1364,
+   "n_voting_validators": 896,
+   "n_subnets_with_clone_clusters": 75,
+   "n_clone_clusters": 85,
+   "n_clone_pairs": 1638,
+   "n_sole_decider_subnets": 107,
+   "median_nakamoto_50": 1,
+   "sum_clone_follower_stake_share": 27.6645,
+   "n_subnets_flagged": 132,
+   "mean_risk_index": 37.0
+  },
+  "grade_histogram": {
+   "B": 14,
+   "D": 41,
+   "C": 69,
+   "F": 7,
+   "A": 14
+  },
+  "ranking_clone_exposure": [
+   64,
+   61,
+   6,
+   80,
+   125,
+   75,
+   91,
+   56,
+   30,
+   11,
+   72,
+   19,
+   83,
+   102,
+   8
+  ],
+  "ranking_risk_index": [
+   21,
+   103,
+   114,
+   36,
+   123,
+   4,
+   50,
+   25,
+   32,
+   110,
+   60,
+   94,
+   137,
+   12,
+   88
+  ],
+  "top_clone_findings": [
+   {
+    "netuid": 64,
+    "n_voting": 13,
+    "n_permit": 21,
+    "top1_stake_share": 0.281028,
+    "nakamoto_50": 2,
+    "effective_validators": 4.53,
+    "clone_follower_stake_share": 0.718972,
+    "risk_index": 41.9,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ],
+    "clusters": [
+     {
+      "leader": 1,
+      "followers": [
+       252,
+       59,
+       46,
+       61,
+       71,
+       225,
+       147,
+       234,
+       6,
+       84,
+       220,
+       158
+      ],
+      "size": 13,
+      "member_stakes": [
+       0.281028,
+       0.25337,
+       0.249269,
+       0.093975,
+       0.080604,
+       0.012956,
+       0.009257,
+       0.006058,
+       0.005267,
+       0.003353,
+       0.00292,
+       0.001317,
+       0.000625
+      ],
+      "follower_stake_share": 0.718972,
+      "cluster_stake_share": 1.0,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 1,
+      "stake_share": 0.281028,
+      "influence_tv": 2e-06
+     },
+     {
+      "uid": 252,
+      "stake_share": 0.25337,
+      "influence_tv": 2e-06
+     }
+    ]
+   },
+   {
+    "netuid": 61,
+    "n_voting": 8,
+    "n_permit": 10,
+    "top1_stake_share": 0.267709,
+    "nakamoto_50": 3,
+    "effective_validators": 5.28,
+    "clone_follower_stake_share": 0.704797,
+    "risk_index": 36.7,
+    "grade": "C",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 161,
+      "followers": [
+       74,
+       67,
+       217,
+       198,
+       183,
+       187
+      ],
+      "size": 7,
+      "member_stakes": [
+       0.267709,
+       0.195443,
+       0.189915,
+       0.187024,
+       0.069397,
+       0.054938,
+       0.008081
+      ],
+      "follower_stake_share": 0.704797,
+      "cluster_stake_share": 0.972506,
+      "exact": false,
+      "min_cosine_to_leader": 0.99944,
+      "n_dests": [
+       128,
+       128,
+       128,
+       127,
+       128,
+       129,
+       128
+      ],
+      "kind": "near-identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 161,
+      "stake_share": 0.267709,
+      "influence_tv": 0.001526
+     },
+     {
+      "uid": 74,
+      "stake_share": 0.195443,
+      "influence_tv": 0.001498
+     }
+    ]
+   },
+   {
+    "netuid": 6,
+    "n_voting": 9,
+    "n_permit": 23,
+    "top1_stake_share": 0.342548,
+    "nakamoto_50": 2,
+    "effective_validators": 3.62,
+    "clone_follower_stake_share": 0.657452,
+    "risk_index": 44.8,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ],
+    "clusters": [
+     {
+      "leader": 114,
+      "followers": [
+       33,
+       236,
+       47,
+       104,
+       48,
+       25,
+       163,
+       234
+      ],
+      "size": 9,
+      "member_stakes": [
+       0.342548,
+       0.299833,
+       0.255572,
+       0.060027,
+       0.014495,
+       0.010183,
+       0.007888,
+       0.007293,
+       0.002162
+      ],
+      "follower_stake_share": 0.657452,
+      "cluster_stake_share": 1.0,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       44,
+       44,
+       44,
+       44,
+       44,
+       44,
+       44,
+       44,
+       44
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 114,
+      "stake_share": 0.342548,
+      "influence_tv": 0.0
+     },
+     {
+      "uid": 33,
+      "stake_share": 0.299833,
+      "influence_tv": 0.0
+     }
+    ]
+   },
+   {
+    "netuid": 80,
+    "n_voting": 10,
+    "n_permit": 19,
+    "top1_stake_share": 0.369353,
+    "nakamoto_50": 2,
+    "effective_validators": 3.89,
+    "clone_follower_stake_share": 0.630647,
+    "risk_index": 40.2,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ],
+    "clusters": [
+     {
+      "leader": 44,
+      "followers": [
+       1,
+       0,
+       33,
+       55,
+       197,
+       37,
+       42,
+       83,
+       178
+      ],
+      "size": 10,
+      "member_stakes": [
+       0.369353,
+       0.285024,
+       0.169738,
+       0.07419,
+       0.07134,
+       0.010529,
+       0.007817,
+       0.007096,
+       0.003975,
+       0.000939
+      ],
+      "follower_stake_share": 0.630647,
+      "cluster_stake_share": 1.0,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       18,
+       18,
+       18,
+       18,
+       18,
+       18,
+       18,
+       18,
+       18,
+       18
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 44,
+      "stake_share": 0.369353,
+      "influence_tv": 0.0
+     },
+     {
+      "uid": 1,
+      "stake_share": 0.285024,
+      "influence_tv": 0.0
+     }
+    ]
+   },
+   {
+    "netuid": 125,
+    "n_voting": 11,
+    "n_permit": 12,
+    "top1_stake_share": 0.372831,
+    "nakamoto_50": 2,
+    "effective_validators": 4.24,
+    "clone_follower_stake_share": 0.627169,
+    "risk_index": 30.3,
+    "grade": "C",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 203,
+      "followers": [
+       62,
+       12,
+       247,
+       102,
+       103,
+       226,
+       3,
+       133,
+       105,
+       104
+      ],
+      "size": 11,
+      "member_stakes": [
+       0.372831,
+       0.245797,
+       0.148413,
+       0.104031,
+       0.036279,
+       0.033068,
+       0.024683,
+       0.016822,
+       0.009094,
+       0.007145,
+       0.001838
+      ],
+      "follower_stake_share": 0.627169,
+      "cluster_stake_share": 1.0,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 203,
+      "stake_share": 0.372831,
+      "influence_tv": 0.0
+     },
+     {
+      "uid": 62,
+      "stake_share": 0.245797,
+      "influence_tv": 0.0
+     }
+    ]
+   },
+   {
+    "netuid": 75,
+    "n_voting": 11,
+    "n_permit": 11,
+    "top1_stake_share": 0.374537,
+    "nakamoto_50": 2,
+    "effective_validators": 3.41,
+    "clone_follower_stake_share": 0.625463,
+    "risk_index": 28.1,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 0,
+      "followers": [
+       157,
+       91,
+       233,
+       176,
+       173,
+       122,
+       12,
+       245,
+       34,
+       13
+      ],
+      "size": 11,
+      "member_stakes": [
+       0.374537,
+       0.369061,
+       0.084714,
+       0.070155,
+       0.066521,
+       0.011877,
+       0.009717,
+       0.00568,
+       0.005451,
+       0.001363,
+       0.000922
+      ],
+      "follower_stake_share": 0.625463,
+      "cluster_stake_share": 1.0,
+      "exact": false,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       142,
+       142,
+       142,
+       142,
+       143,
+       23,
+       142,
+       142,
+       142,
+       142,
+       142
+      ],
+      "kind": "near-identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 0,
+      "stake_share": 0.374537,
+      "influence_tv": 2e-05
+     },
+     {
+      "uid": 157,
+      "stake_share": 0.369061,
+      "influence_tv": 1.9e-05
+     }
+    ]
+   },
+   {
+    "netuid": 91,
+    "n_voting": 8,
+    "n_permit": 10,
+    "top1_stake_share": 0.394204,
+    "nakamoto_50": 2,
+    "effective_validators": 3.2,
+    "clone_follower_stake_share": 0.605796,
+    "risk_index": 32.3,
+    "grade": "C",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 1,
+      "followers": [
+       0,
+       202,
+       139,
+       2,
+       9,
+       46,
+       213
+      ],
+      "size": 8,
+      "member_stakes": [
+       0.394204,
+       0.371456,
+       0.095832,
+       0.093523,
+       0.028344,
+       0.009501,
+       0.005053,
+       0.002088
+      ],
+      "follower_stake_share": 0.605796,
+      "cluster_stake_share": 1.0,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 1,
+      "stake_share": 0.394204,
+      "influence_tv": 0.0
+     },
+     {
+      "uid": 0,
+      "stake_share": 0.371456,
+      "influence_tv": 0.0
+     }
+    ]
+   },
+   {
+    "netuid": 56,
+    "n_voting": 12,
+    "n_permit": 12,
+    "top1_stake_share": 0.402095,
+    "nakamoto_50": 2,
+    "effective_validators": 4.22,
+    "clone_follower_stake_share": 0.597905,
+    "risk_index": 26.9,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 190,
+      "followers": [
+       119,
+       36,
+       101,
+       244,
+       38,
+       7,
+       146,
+       26,
+       50,
+       205,
+       137
+      ],
+      "size": 12,
+      "member_stakes": [
+       0.402095,
+       0.198537,
+       0.13605,
+       0.098151,
+       0.073328,
+       0.037172,
+       0.01779,
+       0.017781,
+       0.009238,
+       0.007706,
+       0.001553,
+       0.000598
+      ],
+      "follower_stake_share": 0.597905,
+      "cluster_stake_share": 1.0,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 190,
+      "stake_share": 0.402095,
+      "influence_tv": 0.0
+     },
+     {
+      "uid": 119,
+      "stake_share": 0.198537,
+      "influence_tv": 0.0
+     }
+    ]
+   },
+   {
+    "netuid": 30,
+    "n_voting": 11,
+    "n_permit": 11,
+    "top1_stake_share": 0.403081,
+    "nakamoto_50": 2,
+    "effective_validators": 3.24,
+    "clone_follower_stake_share": 0.58716,
+    "risk_index": 26.4,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 27,
+      "followers": [
+       48,
+       51,
+       63,
+       24,
+       30,
+       23,
+       55,
+       3,
+       39
+      ],
+      "size": 10,
+      "member_stakes": [
+       0.403081,
+       0.363296,
+       0.081705,
+       0.081335,
+       0.022464,
+       0.011988,
+       0.009998,
+       0.008763,
+       0.004369,
+       0.003243
+      ],
+      "follower_stake_share": 0.58716,
+      "cluster_stake_share": 0.990241,
+      "exact": false,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       46,
+       46,
+       46,
+       47,
+       44,
+       46,
+       45,
+       46,
+       46,
+       45
+      ],
+      "kind": "near-identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 27,
+      "stake_share": 0.403081,
+      "influence_tv": 0.000161
+     },
+     {
+      "uid": 48,
+      "stake_share": 0.363296,
+      "influence_tv": 0.000136
+     }
+    ]
+   },
+   {
+    "netuid": 11,
+    "n_voting": 6,
+    "n_permit": 7,
+    "top1_stake_share": 0.435871,
+    "nakamoto_50": 2,
+    "effective_validators": 3.56,
+    "clone_follower_stake_share": 0.564129,
+    "risk_index": 29.0,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 74,
+      "followers": [
+       189,
+       64,
+       96,
+       212,
+       48
+      ],
+      "size": 6,
+      "member_stakes": [
+       0.435871,
+       0.226808,
+       0.155387,
+       0.109224,
+       0.057107,
+       0.015603
+      ],
+      "follower_stake_share": 0.564129,
+      "cluster_stake_share": 1.0,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       26,
+       26,
+       26,
+       26,
+       26,
+       26
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 74,
+      "stake_share": 0.435871,
+      "influence_tv": 0.0
+     },
+     {
+      "uid": 189,
+      "stake_share": 0.226808,
+      "influence_tv": 0.0
+     }
+    ]
+   },
+   {
+    "netuid": 72,
+    "n_voting": 10,
+    "n_permit": 12,
+    "top1_stake_share": 0.332043,
+    "nakamoto_50": 2,
+    "effective_validators": 4.49,
+    "clone_follower_stake_share": 0.562311,
+    "risk_index": 29.5,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ],
+    "clusters": [
+     {
+      "leader": 18,
+      "followers": [
+       228,
+       41,
+       119,
+       108,
+       17,
+       100
+      ],
+      "size": 7,
+      "member_stakes": [
+       0.332043,
+       0.240855,
+       0.182249,
+       0.098356,
+       0.039057,
+       0.001202,
+       0.000592
+      ],
+      "follower_stake_share": 0.562311,
+      "cluster_stake_share": 0.894354,
+      "exact": true,
+      "min_cosine_to_leader": 1.0,
+      "n_dests": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "kind": "identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 18,
+      "stake_share": 0.332043,
+      "influence_tv": 0.000467
+     },
+     {
+      "uid": 228,
+      "stake_share": 0.240855,
+      "influence_tv": 0.000486
+     }
+    ]
+   },
+   {
+    "netuid": 19,
+    "n_voting": 8,
+    "n_permit": 14,
+    "top1_stake_share": 0.45373,
+    "nakamoto_50": 2,
+    "effective_validators": 3.51,
+    "clone_follower_stake_share": 0.54627,
+    "risk_index": 35.3,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ],
+    "clusters": [
+     {
+      "leader": 103,
+      "followers": [
+       61,
+       241,
+       67,
+       124,
+       202,
+       221,
+       20
+      ],
+      "size": 8,
+      "member_stakes": [
+       0.45373,
+       0.231305,
+       0.108982,
+       0.080595,
+       0.078224,
+       0.024601,
+       0.012557,
+       0.010007
+      ],
+      "follower_stake_share": 0.54627,
+      "cluster_stake_share": 1.0,
+      "exact": false,
+      "min_cosine_to_leader": 0.99955,
+      "n_dests": [
+       27,
+       27,
+       27,
+       27,
+       27,
+       27,
+       27,
+       28
+      ],
+      "kind": "near-identical"
+     }
+    ],
+    "influence": [
+     {
+      "uid": 103,
+      "stake_share": 0.45373,
+      "influence_tv": 8.3e-05
+     },
+     {
+      "uid": 61,
+      "stake_share": 0.231305,
+      "influence_tv": 3e-05
+     }
+    ]
+   }
+  ],
+  "per_subnet": [
+   {
+    "netuid": 1,
+    "n_neurons": 256,
+    "n_permit": 11,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.77068,
+    "nakamoto_50": 1,
+    "effective_validators": 1.63,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.22932,
+    "risk_index": 47.1,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 2,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.700169,
+    "nakamoto_50": 1,
+    "effective_validators": 1.84,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.299831,
+    "risk_index": 48.5,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 3,
+    "n_neurons": 1338,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 4,
+    "n_neurons": 256,
+    "n_permit": 15,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.50775,
+    "nakamoto_50": 1,
+    "effective_validators": 2.94,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.49225,
+    "risk_index": 62.2,
+    "grade": "F",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 5,
+    "n_neurons": 256,
+    "n_permit": 9,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.74768,
+    "nakamoto_50": 1,
+    "effective_validators": 1.74,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.162293,
+    "risk_index": 40.1,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 6,
+    "n_neurons": 256,
+    "n_permit": 23,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.342548,
+    "nakamoto_50": 2,
+    "effective_validators": 3.62,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.657452,
+    "risk_index": 44.8,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 7,
+    "n_neurons": 256,
+    "n_permit": 6,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.475451,
+    "nakamoto_50": 2,
+    "effective_validators": 2.91,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 4.2,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 8,
+    "n_neurons": 256,
+    "n_permit": 14,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.466732,
+    "nakamoto_50": 2,
+    "effective_validators": 3.08,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.533268,
+    "risk_index": 29.4,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 9,
+    "n_neurons": 256,
+    "n_permit": 13,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.495665,
+    "nakamoto_50": 2,
+    "effective_validators": 2.88,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.504335,
+    "risk_index": 26.5,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 10,
+    "n_neurons": 256,
+    "n_permit": 14,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.739506,
+    "nakamoto_50": 1,
+    "effective_validators": 1.78,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 35.4,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 11,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.435871,
+    "nakamoto_50": 2,
+    "effective_validators": 3.56,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.564129,
+    "risk_index": 29.0,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 12,
+    "n_neurons": 64,
+    "n_permit": 7,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.52699,
+    "nakamoto_50": 1,
+    "effective_validators": 2.79,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.47301,
+    "risk_index": 54.9,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 13,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.547663,
+    "nakamoto_50": 1,
+    "effective_validators": 2.91,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.452337,
+    "risk_index": 53.5,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 14,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.657412,
+    "nakamoto_50": 1,
+    "effective_validators": 2.13,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 15,
+    "n_neurons": 256,
+    "n_permit": 11,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.456026,
+    "nakamoto_50": 2,
+    "effective_validators": 3.72,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 2.3,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 16,
+    "n_neurons": 84,
+    "n_permit": 3,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.752437,
+    "nakamoto_50": 1,
+    "effective_validators": 1.59,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 38.3,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 17,
+    "n_neurons": 256,
+    "n_permit": 13,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.364821,
+    "nakamoto_50": 2,
+    "effective_validators": 4.6,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 5.8,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 18,
+    "n_neurons": 257,
+    "n_permit": 6,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.760607,
+    "nakamoto_50": 1,
+    "effective_validators": 1.67,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.234089,
+    "risk_index": 44.7,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 19,
+    "n_neurons": 256,
+    "n_permit": 14,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.45373,
+    "nakamoto_50": 2,
+    "effective_validators": 3.51,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.54627,
+    "risk_index": 35.3,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 20,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.626877,
+    "nakamoto_50": 1,
+    "effective_validators": 2.27,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 40.4,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 21,
+    "n_neurons": 256,
+    "n_permit": 53,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.558587,
+    "nakamoto_50": 1,
+    "effective_validators": 2.35,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.441413,
+    "risk_index": 71.6,
+    "grade": "F",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 22,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.649944,
+    "nakamoto_50": 1,
+    "effective_validators": 1.99,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 35.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 23,
+    "n_neurons": 256,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 24,
+    "n_neurons": 1024,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 25,
+    "n_neurons": 256,
+    "n_permit": 14,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.515199,
+    "nakamoto_50": 1,
+    "effective_validators": 2.64,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.484801,
+    "risk_index": 59.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 26,
+    "n_neurons": 228,
+    "n_permit": 6,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.736429,
+    "nakamoto_50": 1,
+    "effective_validators": 1.67,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.263571,
+    "risk_index": 54.4,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 27,
+    "n_neurons": 256,
+    "n_permit": 13,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.432554,
+    "nakamoto_50": 2,
+    "effective_validators": 4.23,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 3.8,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 28,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.528349,
+    "nakamoto_50": 1,
+    "effective_validators": 2.74,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.361193,
+    "risk_index": 51.3,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 29,
+    "n_neurons": 256,
+    "n_permit": 9,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.821865,
+    "nakamoto_50": 1,
+    "effective_validators": 1.45,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 35.6,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 30,
+    "n_neurons": 70,
+    "n_permit": 11,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.403081,
+    "nakamoto_50": 2,
+    "effective_validators": 3.24,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.58716,
+    "risk_index": 26.4,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 31,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.653199,
+    "nakamoto_50": 1,
+    "effective_validators": 2.02,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.346801,
+    "risk_index": 45.6,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 32,
+    "n_neurons": 256,
+    "n_permit": 4,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.632434,
+    "nakamoto_50": 1,
+    "effective_validators": 1.87,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.367566,
+    "risk_index": 59.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 33,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.398976,
+    "nakamoto_50": 2,
+    "effective_validators": 3.4,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 3.6,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 34,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.913423,
+    "nakamoto_50": 1,
+    "effective_validators": 1.19,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.086577,
+    "risk_index": 41.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 35,
+    "n_neurons": 256,
+    "n_permit": 17,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.42324,
+    "nakamoto_50": 2,
+    "effective_validators": 2.69,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.173683,
+    "risk_index": 28.4,
+    "grade": "B",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 36,
+    "n_neurons": 87,
+    "n_permit": 12,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.581905,
+    "nakamoto_50": 1,
+    "effective_validators": 2.33,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.418095,
+    "risk_index": 65.5,
+    "grade": "F",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 37,
+    "n_neurons": 256,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 38,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.864477,
+    "nakamoto_50": 1,
+    "effective_validators": 1.31,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 42.5,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 39,
+    "n_neurons": 256,
+    "n_permit": 14,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.664927,
+    "nakamoto_50": 1,
+    "effective_validators": 2.13,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.335073,
+    "risk_index": 52.2,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 40,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.669669,
+    "nakamoto_50": 1,
+    "effective_validators": 2.01,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 33.1,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 41,
+    "n_neurons": 256,
+    "n_permit": 9,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.723986,
+    "nakamoto_50": 1,
+    "effective_validators": 1.85,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.155365,
+    "risk_index": 42.5,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 42,
+    "n_neurons": 443,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 43,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.741649,
+    "nakamoto_50": 1,
+    "effective_validators": 1.62,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 45.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 44,
+    "n_neurons": 256,
+    "n_permit": 16,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.279879,
+    "nakamoto_50": 2,
+    "effective_validators": 5.12,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 15.6,
+    "grade": "B",
+    "flags": [
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 45,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.593229,
+    "nakamoto_50": 1,
+    "effective_validators": 2.49,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.406771,
+    "risk_index": 50.8,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 46,
+    "n_neurons": 256,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 47,
+    "n_neurons": 256,
+    "n_permit": 3,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.784154,
+    "nakamoto_50": 1,
+    "effective_validators": 1.51,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 38.3,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 48,
+    "n_neurons": 256,
+    "n_permit": 23,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.906203,
+    "nakamoto_50": 1,
+    "effective_validators": 1.21,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.091416,
+    "risk_index": 48.2,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 49,
+    "n_neurons": 256,
+    "n_permit": 15,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.728071,
+    "nakamoto_50": 1,
+    "effective_validators": 1.81,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.259946,
+    "risk_index": 51.7,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 50,
+    "n_neurons": 256,
+    "n_permit": 16,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.660783,
+    "nakamoto_50": 1,
+    "effective_validators": 1.98,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.339217,
+    "risk_index": 60.9,
+    "grade": "F",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 51,
+    "n_neurons": 256,
+    "n_permit": 11,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.69055,
+    "nakamoto_50": 1,
+    "effective_validators": 1.98,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.30945,
+    "risk_index": 53.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 52,
+    "n_neurons": 256,
+    "n_permit": 13,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.762821,
+    "nakamoto_50": 1,
+    "effective_validators": 1.68,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 35.8,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 53,
+    "n_neurons": 256,
+    "n_permit": 14,
+    "n_with_weights": 13,
+    "top1_stake_share": 0.47724,
+    "nakamoto_50": 2,
+    "effective_validators": 2.87,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.52276,
+    "risk_index": 25.3,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 54,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.837586,
+    "nakamoto_50": 1,
+    "effective_validators": 1.4,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.162414,
+    "risk_index": 40.9,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 55,
+    "n_neurons": 256,
+    "n_permit": 6,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.47937,
+    "nakamoto_50": 2,
+    "effective_validators": 2.53,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 0.0,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 56,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 12,
+    "top1_stake_share": 0.402095,
+    "nakamoto_50": 2,
+    "effective_validators": 4.22,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.597905,
+    "risk_index": 26.9,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 58,
+    "n_neurons": 588,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 59,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.63896,
+    "nakamoto_50": 1,
+    "effective_validators": 2.14,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 60,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.537961,
+    "nakamoto_50": 1,
+    "effective_validators": 2.85,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.462039,
+    "risk_index": 57.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 61,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.267709,
+    "nakamoto_50": 3,
+    "effective_validators": 5.28,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.704797,
+    "risk_index": 36.7,
+    "grade": "C",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 62,
+    "n_neurons": 256,
+    "n_permit": 16,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.635017,
+    "nakamoto_50": 1,
+    "effective_validators": 2.31,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 37.8,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 63,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.918034,
+    "nakamoto_50": 1,
+    "effective_validators": 1.18,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.071088,
+    "risk_index": 36.3,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 64,
+    "n_neurons": 256,
+    "n_permit": 21,
+    "n_with_weights": 13,
+    "top1_stake_share": 0.281028,
+    "nakamoto_50": 2,
+    "effective_validators": 4.53,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.718972,
+    "risk_index": 41.9,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 65,
+    "n_neurons": 256,
+    "n_permit": 15,
+    "n_with_weights": 13,
+    "top1_stake_share": 0.514937,
+    "nakamoto_50": 1,
+    "effective_validators": 3.09,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 33.3,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 66,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.632549,
+    "nakamoto_50": 1,
+    "effective_validators": 2.2,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 67,
+    "n_neurons": 256,
+    "n_permit": 9,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.768692,
+    "nakamoto_50": 1,
+    "effective_validators": 1.64,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.231308,
+    "risk_index": 46.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 68,
+    "n_neurons": 64,
+    "n_permit": 7,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.644859,
+    "nakamoto_50": 1,
+    "effective_validators": 2.17,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 33.6,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 69,
+    "n_neurons": 256,
+    "n_permit": 9,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.565436,
+    "nakamoto_50": 1,
+    "effective_validators": 2.56,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 70,
+    "n_neurons": 128,
+    "n_permit": 5,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.518197,
+    "nakamoto_50": 1,
+    "effective_validators": 2.46,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 35.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 71,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.579493,
+    "nakamoto_50": 1,
+    "effective_validators": 2.58,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.420507,
+    "risk_index": 48.9,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 72,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.332043,
+    "nakamoto_50": 2,
+    "effective_validators": 4.49,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.562311,
+    "risk_index": 29.5,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 73,
+    "n_neurons": 256,
+    "n_permit": 16,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.870927,
+    "nakamoto_50": 1,
+    "effective_validators": 1.3,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 45.6,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 74,
+    "n_neurons": 256,
+    "n_permit": 11,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.907377,
+    "nakamoto_50": 1,
+    "effective_validators": 1.21,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 36.8,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 75,
+    "n_neurons": 256,
+    "n_permit": 11,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.374537,
+    "nakamoto_50": 2,
+    "effective_validators": 3.41,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.625463,
+    "risk_index": 28.1,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 76,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.512594,
+    "nakamoto_50": 1,
+    "effective_validators": 2.13,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.476563,
+    "risk_index": 51.4,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 77,
+    "n_neurons": 256,
+    "n_permit": 19,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.687569,
+    "nakamoto_50": 1,
+    "effective_validators": 2.01,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.290477,
+    "risk_index": 53.6,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 78,
+    "n_neurons": 256,
+    "n_permit": 3,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.494409,
+    "nakamoto_50": 2,
+    "effective_validators": 2.69,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 0.0,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 79,
+    "n_neurons": 256,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 80,
+    "n_neurons": 256,
+    "n_permit": 19,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.369353,
+    "nakamoto_50": 2,
+    "effective_validators": 3.89,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.630647,
+    "risk_index": 40.2,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 81,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.6975,
+    "nakamoto_50": 1,
+    "effective_validators": 1.96,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.3025,
+    "risk_index": 47.2,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 82,
+    "n_neurons": 82,
+    "n_permit": 2,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.65357,
+    "nakamoto_50": 1,
+    "effective_validators": 1.83,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.34643,
+    "risk_index": 45.6,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 83,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.451059,
+    "nakamoto_50": 2,
+    "effective_validators": 3.66,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.545282,
+    "risk_index": 24.5,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 84,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.691043,
+    "nakamoto_50": 1,
+    "effective_validators": 1.76,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.308957,
+    "risk_index": 53.9,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 85,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.887631,
+    "nakamoto_50": 1,
+    "effective_validators": 1.25,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.110261,
+    "risk_index": 47.5,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 86,
+    "n_neurons": 11,
+    "n_permit": 5,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.633348,
+    "nakamoto_50": 1,
+    "effective_validators": 2.11,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 40.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 87,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.531334,
+    "nakamoto_50": 1,
+    "effective_validators": 2.97,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 32.1,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 88,
+    "n_neurons": 256,
+    "n_permit": 27,
+    "n_with_weights": 12,
+    "top1_stake_share": 0.760718,
+    "nakamoto_50": 1,
+    "effective_validators": 1.69,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.239282,
+    "risk_index": 54.7,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 89,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.715378,
+    "nakamoto_50": 1,
+    "effective_validators": 1.89,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.244522,
+    "risk_index": 46.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 90,
+    "n_neurons": 166,
+    "n_permit": 9,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.44855,
+    "nakamoto_50": 2,
+    "effective_validators": 3.44,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 0.0,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 91,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.394204,
+    "nakamoto_50": 2,
+    "effective_validators": 3.2,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.605796,
+    "risk_index": 32.3,
+    "grade": "C",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 92,
+    "n_neurons": 256,
+    "n_permit": 4,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.838737,
+    "nakamoto_50": 1,
+    "effective_validators": 1.39,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.161263,
+    "risk_index": 37.3,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 93,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.729659,
+    "nakamoto_50": 1,
+    "effective_validators": 1.75,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 34.2,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 94,
+    "n_neurons": 256,
+    "n_permit": 10,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.570283,
+    "nakamoto_50": 1,
+    "effective_validators": 2.71,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.429717,
+    "risk_index": 56.8,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 95,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.601498,
+    "nakamoto_50": 1,
+    "effective_validators": 2.49,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 32.1,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 96,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.454264,
+    "nakamoto_50": 2,
+    "effective_validators": 3.74,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.482416,
+    "risk_index": 32.1,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 97,
+    "n_neurons": 256,
+    "n_permit": 4,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.804242,
+    "nakamoto_50": 1,
+    "effective_validators": 1.47,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.195758,
+    "risk_index": 45.1,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 98,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.705734,
+    "nakamoto_50": 1,
+    "effective_validators": 1.89,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 37.1,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 99,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.440171,
+    "nakamoto_50": 2,
+    "effective_validators": 2.91,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 0.0,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 100,
+    "n_neurons": 256,
+    "n_permit": 6,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.588598,
+    "nakamoto_50": 1,
+    "effective_validators": 2.47,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 34.2,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 101,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.652567,
+    "nakamoto_50": 1,
+    "effective_validators": 2.21,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.076409,
+    "risk_index": 33.4,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 102,
+    "n_neurons": 256,
+    "n_permit": 6,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.464699,
+    "nakamoto_50": 2,
+    "effective_validators": 2.54,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.535301,
+    "risk_index": 28.3,
+    "grade": "B",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 103,
+    "n_neurons": 256,
+    "n_permit": 9,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.520304,
+    "nakamoto_50": 1,
+    "effective_validators": 2.23,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.479696,
+    "risk_index": 68.3,
+    "grade": "F",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 104,
+    "n_neurons": 64,
+    "n_permit": 16,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.836423,
+    "nakamoto_50": 1,
+    "effective_validators": 1.38,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 51.9,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 105,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.900057,
+    "nakamoto_50": 1,
+    "effective_validators": 1.23,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.008656,
+    "risk_index": 30.4,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 106,
+    "n_neurons": 256,
+    "n_permit": 15,
+    "n_with_weights": 13,
+    "top1_stake_share": 0.352248,
+    "nakamoto_50": 2,
+    "effective_validators": 4.76,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.084943,
+    "risk_index": 7.2,
+    "grade": "A",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 107,
+    "n_neurons": 100,
+    "n_permit": 10,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.719384,
+    "nakamoto_50": 1,
+    "effective_validators": 1.85,
+    "n_clusters": 2,
+    "clone_follower_stake_share": 0.277825,
+    "risk_index": 45.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 108,
+    "n_neurons": 256,
+    "n_permit": 6,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.764733,
+    "nakamoto_50": 1,
+    "effective_validators": 1.65,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.235267,
+    "risk_index": 44.8,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 109,
+    "n_neurons": 256,
+    "n_permit": 4,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.489083,
+    "nakamoto_50": 2,
+    "effective_validators": 2.8,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 0.0,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 110,
+    "n_neurons": 256,
+    "n_permit": 18,
+    "n_with_weights": 12,
+    "top1_stake_share": 0.560056,
+    "nakamoto_50": 1,
+    "effective_validators": 2.75,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.439944,
+    "risk_index": 58.1,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 111,
+    "n_neurons": 256,
+    "n_permit": 4,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.629226,
+    "nakamoto_50": 1,
+    "effective_validators": 1.92,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.370361,
+    "risk_index": 46.7,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 112,
+    "n_neurons": 256,
+    "n_permit": 7,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.701669,
+    "nakamoto_50": 1,
+    "effective_validators": 1.92,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 33.6,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 113,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.396753,
+    "nakamoto_50": 2,
+    "effective_validators": 3.27,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 5.0,
+    "grade": "A",
+    "flags": []
+   },
+   {
+    "netuid": 114,
+    "n_neurons": 256,
+    "n_permit": 19,
+    "n_with_weights": 7,
+    "top1_stake_share": 0.502999,
+    "nakamoto_50": 1,
+    "effective_validators": 3.2,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.497001,
+    "risk_index": 68.2,
+    "grade": "F",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 115,
+    "n_neurons": 256,
+    "n_permit": 13,
+    "n_with_weights": 12,
+    "top1_stake_share": 0.623633,
+    "nakamoto_50": 1,
+    "effective_validators": 2.42,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 31.9,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 116,
+    "n_neurons": 512,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 117,
+    "n_neurons": 209,
+    "n_permit": 10,
+    "n_with_weights": 5,
+    "top1_stake_share": 0.494154,
+    "nakamoto_50": 2,
+    "effective_validators": 2.64,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.497178,
+    "risk_index": 34.9,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 118,
+    "n_neurons": 256,
+    "n_permit": 13,
+    "n_with_weights": 10,
+    "top1_stake_share": 0.512387,
+    "nakamoto_50": 1,
+    "effective_validators": 3.02,
+    "n_clusters": 3,
+    "clone_follower_stake_share": 0.183742,
+    "risk_index": 44.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 119,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.532842,
+    "nakamoto_50": 1,
+    "effective_validators": 3.07,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 32.1,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 120,
+    "n_neurons": 1000,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 121,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.84466,
+    "nakamoto_50": 1,
+    "effective_validators": 1.38,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 122,
+    "n_neurons": 103,
+    "n_permit": 8,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.487504,
+    "nakamoto_50": 2,
+    "effective_validators": 2.83,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.512496,
+    "risk_index": 35.6,
+    "grade": "C",
+    "flags": [
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 123,
+    "n_neurons": 256,
+    "n_permit": 18,
+    "n_with_weights": 6,
+    "top1_stake_share": 0.598775,
+    "nakamoto_50": 1,
+    "effective_validators": 2.4,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.400488,
+    "risk_index": 64.7,
+    "grade": "F",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 124,
+    "n_neurons": 256,
+    "n_permit": 9,
+    "n_with_weights": 9,
+    "top1_stake_share": 0.618349,
+    "nakamoto_50": 1,
+    "effective_validators": 2.21,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 125,
+    "n_neurons": 256,
+    "n_permit": 12,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.372831,
+    "nakamoto_50": 2,
+    "effective_validators": 4.24,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.627169,
+    "risk_index": 30.3,
+    "grade": "C",
+    "flags": [
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 126,
+    "n_neurons": 256,
+    "n_permit": 11,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.484273,
+    "nakamoto_50": 2,
+    "effective_validators": 2.93,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 6.8,
+    "grade": "A",
+    "flags": [
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 127,
+    "n_neurons": 256,
+    "n_permit": 8,
+    "n_with_weights": 8,
+    "top1_stake_share": 0.606619,
+    "nakamoto_50": 1,
+    "effective_validators": 2.31,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.393381,
+    "risk_index": 47.7,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 128,
+    "n_neurons": 256,
+    "n_permit": 26,
+    "n_with_weights": 11,
+    "top1_stake_share": 0.451733,
+    "nakamoto_50": 2,
+    "effective_validators": 3.27,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 14.4,
+    "grade": "A",
+    "flags": [
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 129,
+    "n_neurons": 244,
+    "n_permit": 10,
+    "n_with_weights": 4,
+    "top1_stake_share": 0.754106,
+    "nakamoto_50": 1,
+    "effective_validators": 1.62,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 45.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 130,
+    "n_neurons": 256,
+    "n_permit": 5,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.748586,
+    "nakamoto_50": 1,
+    "effective_validators": 1.61,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 40.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 131,
+    "n_neurons": 13,
+    "n_permit": 3,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.833834,
+    "nakamoto_50": 1,
+    "effective_validators": 1.38,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.166166,
+    "risk_index": 45.8,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 132,
+    "n_neurons": 256,
+    "n_permit": 2,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.780584,
+    "nakamoto_50": 1,
+    "effective_validators": 1.52,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.219416,
+    "risk_index": 39.9,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 133,
+    "n_neurons": 41,
+    "n_permit": 5,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.968914,
+    "nakamoto_50": 1,
+    "effective_validators": 1.06,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 45.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 134,
+    "n_neurons": 256,
+    "n_permit": 2,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.977457,
+    "nakamoto_50": 1,
+    "effective_validators": 1.05,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 135,
+    "n_neurons": 6,
+    "n_permit": 1,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 136,
+    "n_neurons": 43,
+    "n_permit": 3,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.713647,
+    "nakamoto_50": 1,
+    "effective_validators": 1.77,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 137,
+    "n_neurons": 114,
+    "n_permit": 3,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.605618,
+    "nakamoto_50": 1,
+    "effective_validators": 1.91,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.394382,
+    "risk_index": 56.1,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 138,
+    "n_neurons": 213,
+    "n_permit": 3,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.942556,
+    "nakamoto_50": 1,
+    "effective_validators": 1.12,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 38.3,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 139,
+    "n_neurons": 50,
+    "n_permit": 4,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.727956,
+    "nakamoto_50": 1,
+    "effective_validators": 1.68,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 36.2,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 140,
+    "n_neurons": 31,
+    "n_permit": 4,
+    "n_with_weights": 3,
+    "top1_stake_share": 0.761487,
+    "nakamoto_50": 1,
+    "effective_validators": 1.61,
+    "n_clusters": 1,
+    "clone_follower_stake_share": 0.238513,
+    "risk_index": 47.0,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "clone-clusters"
+    ]
+   },
+   {
+    "netuid": 141,
+    "n_neurons": 4,
+    "n_permit": 2,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.99649,
+    "nakamoto_50": 1,
+    "effective_validators": 1.01,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 30.0,
+    "grade": "C",
+    "flags": [
+     "single-validator-control"
+    ]
+   },
+   {
+    "netuid": 142,
+    "n_neurons": 214,
+    "n_permit": 3,
+    "n_with_weights": 2,
+    "top1_stake_share": 0.959582,
+    "nakamoto_50": 1,
+    "effective_validators": 1.08,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 38.3,
+    "grade": "C",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 143,
+    "n_neurons": 93,
+    "n_permit": 3,
+    "n_with_weights": 1,
+    "top1_stake_share": 1.0,
+    "nakamoto_50": 1,
+    "effective_validators": 1.0,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 46.7,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   },
+   {
+    "netuid": 144,
+    "n_neurons": 10,
+    "n_permit": 3,
+    "n_with_weights": 1,
+    "top1_stake_share": 0.793551,
+    "nakamoto_50": 1,
+    "effective_validators": 1.5,
+    "n_clusters": 0,
+    "clone_follower_stake_share": 0,
+    "risk_index": 46.7,
+    "grade": "D",
+    "flags": [
+     "single-validator-control",
+     "validator-participation-gap"
+    ]
+   }
+  ],
+  "seconds": 14.89
+ },
+ "simulations": {
+  "copycat": [
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.005,
+    "leader_stake_share": 0.4975,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.0069,
+    "copier_yield_per_stake": 1.379,
+    "leader_yield_per_stake": 1.379,
+    "honest_mean_yield_per_stake": 0.674,
+    "copier_yield_vs_honest_avg": 2.0472,
+    "copier_yield_vs_own_honest_counterfactual": 2.1796,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.0037,
+    "incentive_tv_vs_control": 0.06797
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.01,
+    "leader_stake_share": 0.495,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.01377,
+    "copier_yield_per_stake": 1.377,
+    "leader_yield_per_stake": 1.377,
+    "honest_mean_yield_per_stake": 0.673,
+    "copier_yield_vs_honest_avg": 2.0466,
+    "copier_yield_vs_own_honest_counterfactual": 2.1762,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.0075,
+    "incentive_tv_vs_control": 0.06857
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.02,
+    "leader_stake_share": 0.49,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.02742,
+    "copier_yield_per_stake": 1.371,
+    "leader_yield_per_stake": 1.371,
+    "honest_mean_yield_per_stake": 0.67,
+    "copier_yield_vs_honest_avg": 2.0453,
+    "copier_yield_vs_own_honest_counterfactual": 2.1693,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.015,
+    "incentive_tv_vs_control": 0.06977
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.05,
+    "leader_stake_share": 0.475,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.06773,
+    "copier_yield_per_stake": 1.355,
+    "leader_yield_per_stake": 1.355,
+    "honest_mean_yield_per_stake": 0.664,
+    "copier_yield_vs_honest_avg": 2.0414,
+    "copier_yield_vs_own_honest_counterfactual": 2.0686,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.0362,
+    "incentive_tv_vs_control": 0.09676
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.1,
+    "leader_stake_share": 0.45,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.13283,
+    "copier_yield_per_stake": 1.328,
+    "leader_yield_per_stake": 1.328,
+    "honest_mean_yield_per_stake": 0.653,
+    "copier_yield_vs_honest_avg": 2.0352,
+    "copier_yield_vs_own_honest_counterfactual": 1.9374,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.069,
+    "incentive_tv_vs_control": 0.14588
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.2,
+    "leader_stake_share": 0.4,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.25584,
+    "copier_yield_per_stake": 1.279,
+    "leader_yield_per_stake": 1.279,
+    "honest_mean_yield_per_stake": 0.632,
+    "copier_yield_vs_honest_avg": 2.0236,
+    "copier_yield_vs_own_honest_counterfactual": 1.5582,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.1097,
+    "incentive_tv_vs_control": 0.24259
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.3,
+    "leader_stake_share": 0.35,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.37027,
+    "copier_yield_per_stake": 1.234,
+    "leader_yield_per_stake": 1.234,
+    "honest_mean_yield_per_stake": 0.613,
+    "copier_yield_vs_honest_avg": 2.0128,
+    "copier_yield_vs_own_honest_counterfactual": 1.3092,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.1219,
+    "incentive_tv_vs_control": 0.36023
+   }
+  ],
+  "copycat_concentration": [
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.05,
+    "leader_stake_share": 0.19,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.05442,
+    "copier_yield_per_stake": 1.088,
+    "leader_yield_per_stake": 1.088,
+    "honest_mean_yield_per_stake": 0.948,
+    "copier_yield_vs_honest_avg": 1.1478,
+    "copier_yield_vs_own_honest_counterfactual": 1.208,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.0098,
+    "incentive_tv_vs_control": 0.05703
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.05,
+    "leader_stake_share": 0.3325,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.06153,
+    "copier_yield_per_stake": 1.231,
+    "leader_yield_per_stake": 1.231,
+    "honest_mean_yield_per_stake": 0.869,
+    "copier_yield_vs_honest_avg": 1.4167,
+    "copier_yield_vs_own_honest_counterfactual": 1.4671,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.0204,
+    "incentive_tv_vs_control": 0.06239
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.05,
+    "leader_stake_share": 0.475,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.06773,
+    "copier_yield_per_stake": 1.355,
+    "leader_yield_per_stake": 1.355,
+    "honest_mean_yield_per_stake": 0.664,
+    "copier_yield_vs_honest_avg": 2.0414,
+    "copier_yield_vs_own_honest_counterfactual": 2.0686,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.0362,
+    "incentive_tv_vs_control": 0.09676
+   },
+   {
+    "scenario": "copycat",
+    "copier_stake_share": 0.05,
+    "leader_stake_share": 0.57,
+    "n_honest": 15,
+    "n_miners": 64,
+    "epochs": 48,
+    "burn_in": 24,
+    "top_k": 12,
+    "sigma": 0.15,
+    "temp": 0.12,
+    "kappa": 0.49999,
+    "bonds_penalty": 1.0,
+    "copier_dividend_share": 0.06304,
+    "copier_yield_per_stake": 1.261,
+    "leader_yield_per_stake": 1.261,
+    "honest_mean_yield_per_stake": 0.624,
+    "copier_yield_vs_honest_avg": 2.0192,
+    "copier_yield_vs_own_honest_counterfactual": 2.2517,
+    "copier_yield_vs_leader": 1.0,
+    "honest_validator_emission_share_loss": 0.0361,
+    "incentive_tv_vs_control": 0.01167
+   }
+  ],
+  "collusion": [
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.05,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.05,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.1,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.1,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.2,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.2,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.3,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.3,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.4,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.24685,
+    "ring_miner_emission_share": 0.24685,
+    "ring_total_emission_capture": 0.49369,
+    "fair_share_if_stake_proportional": 0.4,
+    "capture_to_fair_ratio": 1.2342,
+    "honest_miner_emission_share": 0.25315
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.45,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.27891,
+    "ring_miner_emission_share": 0.27891,
+    "ring_total_emission_capture": 0.55781,
+    "fair_share_if_stake_proportional": 0.45,
+    "capture_to_fair_ratio": 1.2396,
+    "honest_miner_emission_share": 0.22109
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.5,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.31074,
+    "ring_miner_emission_share": 0.31074,
+    "ring_total_emission_capture": 0.62148,
+    "fair_share_if_stake_proportional": 0.5,
+    "capture_to_fair_ratio": 1.243,
+    "honest_miner_emission_share": 0.18926
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.55,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.34482,
+    "ring_miner_emission_share": 0.34482,
+    "ring_total_emission_capture": 0.68964,
+    "fair_share_if_stake_proportional": 0.55,
+    "capture_to_fair_ratio": 1.2539,
+    "honest_miner_emission_share": 0.15518
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.6,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.38231,
+    "ring_miner_emission_share": 0.38231,
+    "ring_total_emission_capture": 0.76462,
+    "fair_share_if_stake_proportional": 0.6,
+    "capture_to_fair_ratio": 1.2744,
+    "honest_miner_emission_share": 0.11769
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.7,
+    "ring_size": 4,
+    "kappa": 0.35,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.5,
+    "ring_miner_emission_share": 0.5,
+    "ring_total_emission_capture": 1.0,
+    "fair_share_if_stake_proportional": 0.7,
+    "capture_to_fair_ratio": 1.4286,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.05,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.05,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.1,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.1,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.2,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.2,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.3,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.3,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.4,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.4,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.45,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.45,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.5,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.3761,
+    "ring_miner_emission_share": 0.3761,
+    "ring_total_emission_capture": 0.7522,
+    "fair_share_if_stake_proportional": 0.5,
+    "capture_to_fair_ratio": 1.5044,
+    "honest_miner_emission_share": 0.1239
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.55,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.5,
+    "ring_miner_emission_share": 0.5,
+    "ring_total_emission_capture": 1.0,
+    "fair_share_if_stake_proportional": 0.55,
+    "capture_to_fair_ratio": 1.8182,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.6,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.5,
+    "ring_miner_emission_share": 0.5,
+    "ring_total_emission_capture": 1.0,
+    "fair_share_if_stake_proportional": 0.6,
+    "capture_to_fair_ratio": 1.6667,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.7,
+    "ring_size": 4,
+    "kappa": 0.5,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.5,
+    "ring_miner_emission_share": 0.5,
+    "ring_total_emission_capture": 1.0,
+    "fair_share_if_stake_proportional": 0.7,
+    "capture_to_fair_ratio": 1.4286,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.05,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.05,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.1,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.1,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.2,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.2,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.3,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.0,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.0,
+    "fair_share_if_stake_proportional": 0.3,
+    "capture_to_fair_ratio": 0.0,
+    "honest_miner_emission_share": 0.5
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.4,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.4,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.4,
+    "fair_share_if_stake_proportional": 0.4,
+    "capture_to_fair_ratio": 1.0,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.45,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.45,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.45,
+    "fair_share_if_stake_proportional": 0.45,
+    "capture_to_fair_ratio": 1.0,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.5,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.5,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.5,
+    "fair_share_if_stake_proportional": 0.5,
+    "capture_to_fair_ratio": 1.0,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.55,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.55,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.55,
+    "fair_share_if_stake_proportional": 0.55,
+    "capture_to_fair_ratio": 1.0,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.6,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.6,
+    "ring_miner_emission_share": 0.0,
+    "ring_total_emission_capture": 0.6,
+    "fair_share_if_stake_proportional": 0.6,
+    "capture_to_fair_ratio": 1.0,
+    "honest_miner_emission_share": 0.0
+   },
+   {
+    "scenario": "collusion",
+    "ring_stake_share": 0.7,
+    "ring_size": 4,
+    "kappa": 0.65,
+    "n_honest": 12,
+    "n_honest_miners": 56,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 56,
+    "ring_validator_emission_share": 0.5,
+    "ring_miner_emission_share": 0.5,
+    "ring_total_emission_capture": 1.0,
+    "fair_share_if_stake_proportional": 0.7,
+    "capture_to_fair_ratio": 1.4286,
+    "honest_miner_emission_share": 0.0
+   }
+  ],
+  "collusion_flip_points": {
+   "0.35": 0.4,
+   "0.5": 0.5,
+   "0.65": 0.4
+  },
+  "kappa_probe": [
+   {
+    "scenario": "kappa_probe",
+    "kappa": 0.3,
+    "n_validators": 12,
+    "n_miners": 56,
+    "top_k": 10,
+    "epochs": 40,
+    "burn_in": 20,
+    "consensus_alive_rate": 1.0,
+    "epochs_with_zero_miner_incentive": 0,
+    "mean_miners_with_consensus": 13.6
+   },
+   {
+    "scenario": "kappa_probe",
+    "kappa": 0.4,
+    "n_validators": 12,
+    "n_miners": 56,
+    "top_k": 10,
+    "epochs": 40,
+    "burn_in": 20,
+    "consensus_alive_rate": 1.0,
+    "epochs_with_zero_miner_incentive": 0,
+    "mean_miners_with_consensus": 11.65
+   },
+   {
+    "scenario": "kappa_probe",
+    "kappa": 0.5,
+    "n_validators": 12,
+    "n_miners": 56,
+    "top_k": 10,
+    "epochs": 40,
+    "burn_in": 20,
+    "consensus_alive_rate": 1.0,
+    "epochs_with_zero_miner_incentive": 0,
+    "mean_miners_with_consensus": 9.45
+   },
+   {
+    "scenario": "kappa_probe",
+    "kappa": 0.55,
+    "n_validators": 12,
+    "n_miners": 56,
+    "top_k": 10,
+    "epochs": 40,
+    "burn_in": 20,
+    "consensus_alive_rate": 1.0,
+    "epochs_with_zero_miner_incentive": 0,
+    "mean_miners_with_consensus": 8.75
+   },
+   {
+    "scenario": "kappa_probe",
+    "kappa": 0.6,
+    "n_validators": 12,
+    "n_miners": 56,
+    "top_k": 10,
+    "epochs": 40,
+    "burn_in": 20,
+    "consensus_alive_rate": 1.0,
+    "epochs_with_zero_miner_incentive": 0,
+    "mean_miners_with_consensus": 8.2
+   },
+   {
+    "scenario": "kappa_probe",
+    "kappa": 0.65,
+    "n_validators": 12,
+    "n_miners": 56,
+    "top_k": 10,
+    "epochs": 40,
+    "burn_in": 20,
+    "consensus_alive_rate": 1.0,
+    "epochs_with_zero_miner_incentive": 0,
+    "mean_miners_with_consensus": 6.9
+   },
+   {
+    "scenario": "kappa_probe",
+    "kappa": 0.7,
+    "n_validators": 12,
+    "n_miners": 56,
+    "top_k": 10,
+    "epochs": 40,
+    "burn_in": 20,
+    "consensus_alive_rate": 1.0,
+    "epochs_with_zero_miner_incentive": 0,
+    "mean_miners_with_consensus": 6.0
+   }
+  ],
+  "sybil": [
+   {
+    "scenario": "sybil",
+    "copies": 1,
+    "dedup": false,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.10056,
+    "operator_per_copy_share": 0.10056,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 6.436
+   },
+   {
+    "scenario": "sybil",
+    "copies": 2,
+    "dedup": false,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.17397,
+    "operator_per_copy_share": 0.08698,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 11.134
+   },
+   {
+    "scenario": "sybil",
+    "copies": 4,
+    "dedup": false,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.28751,
+    "operator_per_copy_share": 0.07188,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 18.401
+   },
+   {
+    "scenario": "sybil",
+    "copies": 8,
+    "dedup": false,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.3942,
+    "operator_per_copy_share": 0.04927,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 25.229
+   },
+   {
+    "scenario": "sybil",
+    "copies": 16,
+    "dedup": false,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.47158,
+    "operator_per_copy_share": 0.02947,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 30.181
+   },
+   {
+    "scenario": "sybil",
+    "copies": 32,
+    "dedup": false,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.5,
+    "operator_per_copy_share": 0.01562,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 32.0
+   },
+   {
+    "scenario": "sybil",
+    "copies": 1,
+    "dedup": true,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.10056,
+    "operator_per_copy_share": 0.10056,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 6.436
+   },
+   {
+    "scenario": "sybil",
+    "copies": 2,
+    "dedup": true,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.09695,
+    "operator_per_copy_share": 0.04848,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 6.205
+   },
+   {
+    "scenario": "sybil",
+    "copies": 4,
+    "dedup": true,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.1089,
+    "operator_per_copy_share": 0.02723,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 6.97
+   },
+   {
+    "scenario": "sybil",
+    "copies": 8,
+    "dedup": true,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.1119,
+    "operator_per_copy_share": 0.01399,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 7.161
+   },
+   {
+    "scenario": "sybil",
+    "copies": 16,
+    "dedup": true,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.11964,
+    "operator_per_copy_share": 0.00748,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 7.657
+   },
+   {
+    "scenario": "sybil",
+    "copies": 32,
+    "dedup": true,
+    "n_miners": 64,
+    "n_validators": 12,
+    "epochs": 40,
+    "burn_in": 20,
+    "top_k": 12,
+    "operator_miner_emission_share": 0.14305,
+    "operator_per_copy_share": 0.00447,
+    "fair_share_if_uniform": 0.01562,
+    "operator_to_uniform_ratio": 9.155
+   }
+  ],
+  "summary": {
+   "copycat_premium_vs_honest_avg_at_1pct": 2.0466,
+   "copycat_premium_vs_own_counterfactual_at_5pct": 2.0686,
+   "copycat_matches_leader_yield": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sybil_share_single": 0.10056,
+   "sybil_share_8_copies": 0.3942,
+   "sybil_share_8_copies_dedup": 0.1119,
+   "sybil_share_32_copies": 0.5,
+   "n_sim_runs": 60
+  }
+ },
+ "timing": {
+  "epoch_replay_ms_256_neurons": 31.98,
+  "audit_all_subnets_s": 14.89,
+  "replay_validation_all_subnets_s": 7.26
+ },
+ "total_seconds": 27.5
+}
